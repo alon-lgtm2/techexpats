@@ -5,6 +5,7 @@ import CTA from "../CTA.astro";
 import Testimonials from "../Testimonials.astro";
 import VatTotal from "../VatTotal.astro";
 import OfferScope from "../OfferScope.astro";
+import PaymentMethods from "../PaymentMethods.astro";
 import { localizePath, type Lang } from "../../i18n";
 import { testimonials } from "../../data/testimonials";
 import { coachingPrices, formatEuro } from "../../data/pricing";
@@ -113,7 +114,7 @@ const HE: Copy = {
   promise2: "<strong>בקבלה בלבד.</strong> אני עובד עם מספר קטן של אנשים עם ניסיון משמעותי, כדי לתת לכל אחד תשומת לב אמיתית. אם את מחפשת חיבור ישיר למעסיק או זקוקה למענה בגלל דחיפות של ויזה, נדבר בשיחה על מה שאפשר לעשות במסגרת הליווי.",
   factsEyebrow: "דברים מעשיים",
   facts: [
-    "<strong>iDEAL היא דרך התשלום המומלצת.</strong> מהירה, ישירה מחשבון הבנק, ובלי להזין פרטי כרטיס",
+    "<strong>תשלום דרך iDEAL | Wero</strong> מהירה, ישירה מחשבון הבנק, ובלי להזין פרטי כרטיס",
     "אפשר גם בכרטיס אשראי, ובשקלים לפי שער ההמרה ביום התשלום",
     "רוצה לפצל את התשלום? כתבי לי לפני הרכישה.",
     "התשלום מאובטח דרך Stripe. אין לי גישה לפרטי אמצעי התשלום שלך",
@@ -188,7 +189,7 @@ const EN: Copy = {
   promise2: "<strong>By selection only.</strong> I work with a small number of people with real experience, so each one gets genuine attention. And it is not for everyone: if you want someone to connect you to a job, or your visa situation is urgent and there is no time for a proper process, I will tell you so during our first conversation.",
   factsEyebrow: "Practical things",
   facts: [
-    "<strong>iDEAL is the recommended way to pay.</strong> Fast, straight from your bank account, no card details",
+    "<strong>Paying with iDEAL | Wero</strong> Fast, straight from your bank account, no card details",
     "Credit card works too",
     "If you want to pay in two instalments, contact me before buying.",
     "Payment is handled securely by Stripe. I never see your payment details",
@@ -263,7 +264,7 @@ const NL: Copy = {
   promise2: "<strong>Alleen op selectie.</strong> Ik werk met een klein aantal mensen met echte ervaring, zodat ieder echte aandacht krijgt. En het past niet bij iedereen: zoek je iemand die je aan een baan koppelt, of is je visumsituatie zo urgent dat er geen tijd is voor een zorgvuldig traject, dan zeg ik dat tijdens ons eerste gesprek.",
   factsEyebrow: "Praktisch",
   facts: [
-    "<strong>Betalen met iDEAL heeft de voorkeur.</strong> Snel, rechtstreeks vanaf je bankrekening, zonder kaartgegevens",
+    "<strong>Betalen met iDEAL | Wero</strong> Snel, rechtstreeks vanaf je bankrekening, zonder kaartgegevens",
     "Met een creditcard kan ook",
     "Wil je in twee termijnen betalen? Neem dan vóór aankoop contact met me op.",
     "De betaling loopt veilig via Stripe. Ik zie je betaalgegevens nooit",
@@ -391,6 +392,7 @@ const PRODUCTS = lang !== "he" ? [] : [
       ))}
     </div>
     <p class="vat-note">{C.vat}</p>
+    <PaymentMethods lang={lang} />
   </div>
 </section>
 

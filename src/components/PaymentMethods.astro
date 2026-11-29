@@ -1,0 +1,85 @@
+---
+import type { Lang } from "../i18n";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const copy = {
+  he: {
+    heading: "תשלום מאובטח דרך Stripe",
+    body: "אפשר לשלם בכרטיס או ישירות מחשבון בנק הולנדי. בעמוד התשלום יוצגו גם אמצעי התשלום הנוספים שזמינים לך.",
+  },
+  en: {
+    heading: "Secure payment through Stripe",
+    body: "Pay by card or directly from a Dutch bank account. Other eligible payment methods will appear at checkout.",
+  },
+  nl: {
+    heading: "Veilig betalen via Stripe",
+    body: "Betaal met je kaart of rechtstreeks vanaf je Nederlandse bankrekening. Bij het afrekenen zie je welke andere betaalmethoden voor jou beschikbaar zijn.",
+  },
+}[lang];
+---
+
+<div class="payment-methods">
+  <div class="payment-copy">
+    <h3>{copy.heading}</h3>
+    <p>{copy.body}</p>
+  </div>
+  <ul class="payment-marks" dir="ltr" role="list">
+    <li>
+      <a href="https://stripe.com">
+        <img src="/payment/powered-by-stripe.svg" alt="Powered by Stripe" width="150" height="34" />
+      </a>
+    </li>
+    <li><img src="/payment/visa.svg" alt="Visa" width="48" height="32" /></li>
+    <li><img src="/payment/mastercard.svg" alt="Mastercard" width="48" height="32" /></li>
+    <li><img src="/payment/ideal-wero.svg" alt="iDEAL | Wero" width="36" height="36" /></li>
+  </ul>
+</div>
+
+<style>
+  .payment-methods {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem 1.5rem;
+    margin-block-start: 1.1rem;
+    padding: 1rem clamp(0.9rem, 2vw, 1.4rem);
+    border: 1px solid var(--line);
+    border-radius: 0.55rem;
+    background: var(--paper);
+  }
+  .payment-copy { flex: 1 1 26rem; min-width: 0; }
+  h3 { margin: 0; font-size: 1rem; color: var(--ink); }
+  p { margin: 0.25rem 0 0; color: var(--ink-2); font-size: 0.9rem; line-height: 1.55; }
+  .payment-marks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  li {
+    display: grid;
+    place-items: center;
+    min-height: 2.75rem;
+    padding-inline: 0.3rem;
+    border: 1px solid #e0e2e7;
+    border-radius: 0.3rem;
+    background: #fff;
+  }
+  a { display: grid; align-items: center; min-height: 2.75rem; }
+  a:focus-visible { outline: 2px solid #463dbe; outline-offset: 2px; }
+  img { display: block; object-fit: contain; }
+  a img { width: 7.6rem; height: auto; }
+  @media (max-width: 500px) {
+    .payment-marks { gap: 0.25rem; }
+    .payment-marks img { max-width: 2.3rem; height: auto; }
+    .payment-marks a img { max-width: none; width: 6.2rem; }
+  }
+  @media (max-width: 350px) {
+    .payment-marks { display: grid; grid-template-columns: repeat(3, max-content); }
+    .payment-marks li:first-child { grid-column: 1 / -1; justify-self: start; }
+  }
+</style>
