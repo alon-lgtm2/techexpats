@@ -6,9 +6,9 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const amount = formatEuro(withDutchVat(coachingPrices.diagnosis), lang);
 const copy = {
-  he: { price: "התשלום ב־Calendly", vat: "כולל מע״מ. בוחרים מועד ומשלמים ב־Calendly כדי לאשר את ההזמנה.", link: "זכאית למחיר ללא מע״מ? פני אליי בוואטסאפ לפני ההזמנה.", message: "היי אלון, אשמח לתאם פגישת אבחון של 45 דקות ולבדוק זכאות לתשלום ללא מע״מ." },
-  en: { price: "Calendly charges", vat: "including VAT. Choose a time and pay in Calendly to confirm your booking.", link: "Eligible to pay without VAT? Contact me on WhatsApp before booking.", message: "Hi Alon, I’d like to arrange a 45-minute consultation and check whether I can pay without VAT." },
-  nl: { price: "Via Calendly betaal je", vat: "inclusief btw. Kies een tijd en betaal via Calendly om je boeking te bevestigen.", link: "Kom je in aanmerking voor betaling zonder btw? Neem vóór het boeken contact op via WhatsApp.", message: "Hoi Alon, ik wil graag een adviesgesprek van 45 minuten plannen en nagaan of ik zonder btw kan betalen." },
+  he: { price: "התשלום ב־Calendly", vat: "כולל מע״מ הולנדי. בחרי מועד ושלמי ב־Calendly כדי לאשר את ההזמנה.", link: "מתגוררת בישראל? פני אליי בוואטסאפ לפני ההזמנה כדי לתאם תשלום ללא מע״מ הולנדי.", message: "היי אלון, אשמח לתאם פגישת אבחון של 45 דקות ולבדוק זכאות לתשלום ללא מע״מ." },
+  en: { price: "Calendly charges", vat: "including Dutch VAT. Choose a time and pay in Calendly to confirm your booking.", link: "Live in Israel or otherwise qualify to pay without Dutch VAT? Contact me on WhatsApp before booking.", message: "Hi Alon, I’d like to arrange a 45-minute consultation and check whether I can pay without VAT." },
+  nl: { price: "Via Calendly betaal je", vat: "inclusief Nederlandse btw. Kies een tijd en betaal via Calendly om je boeking te bevestigen.", link: "Woon je in Israël of kom je in aanmerking voor betaling zonder Nederlandse btw? Neem vóór het boeken contact op via WhatsApp.", message: "Hoi Alon, ik wil graag een adviesgesprek van 45 minuten plannen en nagaan of ik zonder btw kan betalen." },
 }[lang];
 ---
 <p>{copy.price} <bdi>{amount}</bdi> {copy.vat} <a href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(copy.message)}`}>{copy.link}</a></p>

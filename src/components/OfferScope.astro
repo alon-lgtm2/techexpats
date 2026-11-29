@@ -10,9 +10,9 @@ interface Props {
 }
 const { lang, kind, duration, items, aligned = false } = Astro.props;
 const labels = {
-  he: { duration: "כמה זמן נפגשים", access: "משך ואופן השימוש", includes: "מה מקבלים" },
-  en: { duration: "Time together", access: "Access", includes: "What you get" },
-  nl: { duration: "Tijd samen", access: "Toegang", includes: "Wat je krijgt" },
+  he: { duration: "כמה זמן נפגשים", access: "משך ואופן השימוש", includes: kind === "duration" ? "עם מה אתם יוצאים מהפגישה" : "מה מקבלים" },
+  en: { duration: "Time together", access: "Access", includes: kind === "duration" ? "What you’ll take away from the session" : "What you get" },
+  nl: { duration: "Tijd samen", access: "Toegang", includes: kind === "duration" ? "Wat je aan de sessie overhoudt" : "Wat je krijgt" },
 }[lang];
 ---
 

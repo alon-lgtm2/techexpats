@@ -5,7 +5,7 @@ import { formatEuro, withDutchVat } from "../data/pricing";
 interface Props { net: number; lang: Lang }
 const { net, lang } = Astro.props;
 const total = withDutchVat(net);
-const label = { he: "כולל מע״מ", en: "incl. VAT", nl: "incl. btw" }[lang];
+const label = { he: "כולל מע״מ הולנדי", en: "incl. Dutch VAT", nl: "incl. Nederlandse btw" }[lang];
 ---
 <small class="vat-total"><bdi>{formatEuro(total, lang)}</bdi> {label}</small>
 

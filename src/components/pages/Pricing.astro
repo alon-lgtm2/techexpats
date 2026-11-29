@@ -32,14 +32,14 @@ const byName = (n: string) => testimonials.find((t) => t.name === n);
 // Israeli companies in the Netherlands. The English and Dutch pages sell the
 // coaching services, which is delivered in all three languages.
 // ---------------------------------------------------------------------------
-type ServiceCopy = { label: string; title: string; audience: string; action: string; duration: string; items: { title: string; text: string }[] };
+type ServiceCopy = { label: string; title: string; audience: string; duration: string; items: { title: string; text: string }[] };
 type Copy = {
   eyebrow: string; h1a: string; h1b: string; lead: string; heroCta: string;
   portraitAlt: string; portraitName: string; portraitCap: string;
   exclVat: string;
   productsEyebrow?: string; productsLead?: string;
   startEyebrow?: string; startHeading?: string; startBody?: string[];
-  svcHeading: string; svcLead: string; audienceLabel: string;
+  svcHeading: string; svcLead: string; audienceLabel: string; bookingAction: string;
   diagnosis: ServiceCopy;
   working: ServiceCopy;
   interview: ServiceCopy;
@@ -60,17 +60,17 @@ const HE: Copy = {
   portraitName: "אלון גילדוני",
   portraitCap: "הליווי האישי שלי לאורך החיפוש",
 
-  exclVat: "לפני מע״מ",
+  exclVat: "לפני מע״מ הולנדי",
   productsEyebrow: "מוצרים משלימים",
   productsLead: "לשימוש עצמאי, ללא פגישות אישיות.",
   svcHeading: "מה יעזור לך עכשיו?",
   audienceLabel: "למי זה מתאים",
+  bookingAction: "לתשלום ולתיאום מועד",
   svcLead: "מתלבטת לאן לכוון? התחילי בפגישת אבחון. אפשר גם לרכוש ישיבת עבודה או סימולציית ראיון ישירות. ההזמנה הושלמה רק אחרי התשלום.",
   diagnosis: {
     label: "אבחון ומפה",
     title: "תמונת מצב ראשונית וכיוון לחיפוש",
     audience: "אם את שוקלת לחפש עבודה בהולנד ורוצה להבין את השוק, יש לך שאלה נקודתית או אילוץ שתרצי להתייעץ עליו, או שאת בוחנת כמה כיוונים.",
-    action: "לבחירת מועד ולתשלום",
     duration: "פגישה אחת של 45 דקות",
     items: [
       { title: "המלצה בכתב", text: "בשיחה אענה על השאלות שתביאי ואתן הערכה ראשונית של המצב שלך בשוק ההולנדי. אחריה אשלח המלצה קצרה על כיוון שכדאי לבדוק." },
@@ -82,7 +82,6 @@ const HE: Copy = {
     label: "ישיבת עבודה",
     title: "חברות יעד ותוכנית פנייה אישית",
     audience: "אם את רוצה לבנות איתי אסטרטגיית חיפוש שתוכלי ליישם. נעבוד יחד מבחירת תפקידים וחברות ועד לפנייה למעסיקים ולמעקב. אפשר להיפגש מרחוק או בהולנד.",
-    action: "להזמנה",
     duration: "כשעתיים וחצי יחד, ועוד פגישת המשך של שעה. ההכנה, המחקר והעבודה שאחרי הפגישה כלולים במחיר.",
     items: [
       { title: "דו״ח אישי מלא", text: "תקבלי ניתוח של הניסיון שלך מול השוק ההולנדי, סדר עדיפויות בין תפקידים ומעסיקים, והמלצות שאפשר להתחיל ליישם מיד." },
@@ -98,7 +97,6 @@ const HE: Copy = {
     label: "סימולציית ראיון",
     title: "תשובות ממוקדות יותר לראיון הקרוב",
     audience: "אם את כבר בתהליך גיוס ורוצה לחדד תשובות, לגבש גישה למשימת בית או להתכונן לשלב הבא.",
-    action: "להזמנה",
     duration: "פגישה אחת, בדרך כלל שעה וחצי",
     items: [
       { title: "תרגול מותאם לתפקיד", text: "אכין שאלות לשלב המיון שמחכה לך. תעני בקול ונבדוק יחד מה אפשר ללמוד מהדוגמאות שלך." },
@@ -106,7 +104,7 @@ const HE: Copy = {
       { title: "משוב אישי בכתב", text: "אסמן אילו תשובות שכנעו, איפה חסר פרט ומה כדאי לתרגל." },
     ],
   },
-  vat: "למחירים המוצגים יתווסף מע״מ של 21% אם הוא חל עלייך.",
+  vat: "מע״מ הולנדי בשיעור 21% מתווסף כשהוא חל. אם את מתגוררת בישראל, מע״מ הולנדי לא מתווסף למחיר הפגישות. אם הוא מופיע בתשלום, פני אליי לפני שתשלמי.",
   stageAlt: "אלון גילדוני מרצה מול קהל",
   stageEyebrow: "בערבים כאלה",
   stageBody: "בהרצאות הפתוחות אני מדבר על שוק העבודה בהולנד. בפגישה אישית אנחנו עובדים על החיפוש שלך, ובסופה תקבלי גם משהו בכתב.",
@@ -133,7 +131,7 @@ const EN: Copy = {
   portraitName: "Alon",
   portraitCap: "The time you buy here is mine",
 
-  exclVat: "before VAT",
+  exclVat: "before Dutch VAT",
   startEyebrow: "Who this is for",
   startHeading: "For people looking for work in the Netherlands.",
   startBody: [
@@ -142,12 +140,12 @@ const EN: Copy = {
   ],
   svcHeading: "What would help you right now?",
   audienceLabel: "Who it’s for",
+  bookingAction: "Pay and arrange a time",
   svcLead: "Start with a consultation if you’re choosing a direction. You can also buy a working session or mock interview directly. Payment completes your booking.",
   diagnosis: {
     label: "Diagnosis and roadmap",
     title: "An initial assessment and a direction for your search",
     audience: "You’re considering a job search in the Netherlands and want a feel for the market. You may have a specific question, a constraint to talk through or a few possible directions to explore.",
-    action: "Choose a time and pay",
     duration: "One 45-minute consultation",
     items: [
       { title: "Written recommendation", text: "I’ll answer your specific questions and give you an initial assessment of where you stand in the Dutch market. After the call, I’ll send a short recommendation on a direction to explore." },
@@ -159,7 +157,6 @@ const EN: Copy = {
     label: "Working session",
     title: "Target employers and a plan to reach them",
     audience: "You want hands-on help building a search strategy you can use. We’ll work from choosing roles and employers through outreach and follow-up. We can meet online or in person in the Netherlands.",
-    action: "Book now",
     duration: "About 2½ hours together, plus a separate one-hour follow-up. Preparation, research and work after the session are included.",
     items: [
       { title: "Full written report", text: "Get an analysis of how your experience fits the Dutch market, which roles and employers to prioritize, and concrete steps you can start taking." },
@@ -175,7 +172,6 @@ const EN: Copy = {
     label: "Mock interview",
     title: "More focused answers for your upcoming interview",
     audience: "You’re already in a hiring process and want to sharpen your interview answers, talk through your approach to a take-home assignment or get ready for the next round.",
-    action: "Schedule",
     duration: "One live session, usually 90 minutes",
     items: [
       { title: "Practice for your interview stage", text: "I prepare questions for the role. You answer aloud, then we discuss what an interviewer can learn from your examples." },
@@ -183,7 +179,7 @@ const EN: Copy = {
       { title: "Personal written feedback", text: "See which answers were convincing, where a detail was missing and what to practise next." },
     ],
   },
-  vat: "Prices exclude VAT. Where applicable, 21% VAT is added.",
+  vat: "Dutch VAT of 21% is added where applicable. If you live in Israel, Dutch VAT is not added to the session price. If it appears at checkout, contact me before paying.",
   stageAlt: "Alon speaking to an audience",
   stageEyebrow: "On evenings like this",
   stageBody: "In my free talks, I cover the Dutch job market. In a private session, we work on your search and you get a written takeaway.",
@@ -210,7 +206,7 @@ const NL: Copy = {
   portraitName: "Alon",
   portraitCap: "De tijd die je hier koopt, is de mijne",
 
-  exclVat: "excl. btw",
+  exclVat: "excl. Nederlandse btw",
   startEyebrow: "Voor wie dit is",
   startHeading: "Voor wie werk zoekt in Nederland.",
   startBody: [
@@ -219,12 +215,12 @@ const NL: Copy = {
   ],
   svcHeading: "Waar heb je nu hulp bij nodig?",
   audienceLabel: "Voor wie",
+  bookingAction: "Betalen en een afspraak maken",
   svcLead: "Twijfel je over je richting? Begin met een adviesgesprek. Je kunt ook direct een werksessie of proefgesprek kopen. Met je betaling rond je de boeking af.",
   diagnosis: {
     label: "Diagnose en routekaart",
     title: "Een eerste inschatting en richting voor je zoektocht",
     audience: "Je overweegt werk te zoeken in Nederland en wilt een beeld krijgen van de arbeidsmarkt. Misschien heb je een concrete vraag, een beperking waarover je wilt sparren of meerdere richtingen die je wilt verkennen.",
-    action: "Kies een tijd en betaal",
     duration: "Eén adviesgesprek van 45 minuten",
     items: [
       { title: "Schriftelijk advies", text: "Ik beantwoord je concrete vragen en geef een eerste inschatting van je positie op de Nederlandse arbeidsmarkt. Na het gesprek krijg je een kort advies over een richting om te verkennen." },
@@ -236,7 +232,6 @@ const NL: Copy = {
     label: "Werksessie",
     title: "Een lijst met passende werkgevers en een aanpak om ze te benaderen",
     audience: "Je wilt samen een plan maken waarmee je gericht werk kunt zoeken. We gaan van het kiezen van functies en werkgevers tot het benaderen en opvolgen van contacten. Dat kan online of op locatie in Nederland.",
-    action: "Boeken",
     duration: "Ongeveer 2,5 uur samen, plus een apart vervolggesprek van een uur. Voorbereiding, onderzoek en uitwerking na de sessie zijn inbegrepen.",
     items: [
       { title: "Uitgebreid persoonlijk rapport", text: "Je krijgt een analyse van hoe je ervaring aansluit op de Nederlandse arbeidsmarkt, welke functies en werkgevers voorrang verdienen en welke stappen je meteen kunt zetten." },
@@ -252,7 +247,6 @@ const NL: Copy = {
     label: "Proefsollicitatie",
     title: "Gerichtere antwoorden voor je komende sollicitatiegesprek",
     audience: "Je zit al in een sollicitatieprocedure en wilt je antwoorden aanscherpen, je aanpak voor een thuisopdracht bespreken of je voorbereiden op de volgende ronde.",
-    action: "Inplannen",
     duration: "Eén gesprek, meestal anderhalf uur",
     items: [
       { title: "Oefenen voor jouw selectieronde", text: "Ik bereid vragen voor die passen bij de functie. Je antwoordt hardop en we bespreken wat een interviewer uit je voorbeelden kan opmaken." },
@@ -260,7 +254,7 @@ const NL: Copy = {
       { title: "Persoonlijke schriftelijke feedback", text: "Je leest welke antwoorden overtuigen, waar een detail ontbreekt en wat je nog kunt oefenen." },
     ],
   },
-  vat: "De prijzen zijn exclusief btw. Indien van toepassing komt er 21% btw bij.",
+  vat: "Waar van toepassing komt er 21% Nederlandse btw bij. Woon je in Israël, dan komt er geen Nederlandse btw bij de prijs van de sessies. Zie je die toch bij het afrekenen, neem dan vóór betaling contact met me op.",
   stageAlt: "Alon spreekt voor een zaal",
   stageEyebrow: "Op avonden als deze",
   stageBody: "In mijn gratis lezingen bespreek ik de Nederlandse arbeidsmarkt. In een persoonlijk gesprek werken we aan jouw zoektocht en krijg je na afloop iets op papier.",
@@ -392,7 +386,7 @@ const PRODUCTS = lang !== "he" ? [] : [
               <blockquote class="buyer-quote">“{service.review.pricingExcerpt[lang]}”</blockquote>
             )}
           </div>
-          <a class="btn service-action" href={service.href} aria-label={service.action + " · " + service.label}>{service.action}</a>
+          <a class="btn service-action" href={service.href} aria-label={C.bookingAction + " · " + service.label}>{C.bookingAction}</a>
         </article>
       ))}
     </div>
