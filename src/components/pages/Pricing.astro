@@ -36,14 +36,14 @@ const byName = (n: string) => testimonials.find((t) => t.name === n);
 // Israeli companies in the Netherlands. The English and Dutch pages sell the
 // coaching services, which is delivered in all three languages.
 // ---------------------------------------------------------------------------
-type ServiceCopy = { label: string; title: string; action: string; duration: string; items: { title: string; text: string }[] };
+type ServiceCopy = { label: string; title: string; audience: string; action: string; duration: string; items: { title: string; text: string }[] };
 type Copy = {
   eyebrow: string; h1a: string; h1b: string; lead: string; heroCta: string;
   portraitAlt: string; portraitName: string; portraitCap: string;
   exclVat: string;
   productsEyebrow?: string; productsLead?: string;
   startEyebrow?: string; startHeading?: string; startBody?: string[];
-  svcHeading: string; svcLead: string;
+  svcHeading: string; svcLead: string; audienceLabel: string;
   diagnosis: ServiceCopy & { longerSession: { action: string; message: string } };
   working: ServiceCopy;
   interview: ServiceCopy;
@@ -68,10 +68,12 @@ const HE: Copy = {
   productsEyebrow: "מוצרים",
   productsLead: "לשימוש עצמאי, ללא פגישות אישיות.",
   svcHeading: "מה יעזור לכם עכשיו?",
+  audienceLabel: "למי זה מתאים",
   svcLead: "מתלבטים לאן לכוון? התחילו בפגישת אבחון. אפשר גם לרכוש ישיבת עבודה או סימולציית ראיון ישירות. ההזמנה הושלמה רק אחרי התשלום.",
   diagnosis: {
     label: "אבחון ומפה",
-    title: "כיוון לחיפוש וצעד ראשון לשבוע הקרוב",
+    title: "תמונת מצב ראשונית וכיוון לחיפוש",
+    audience: "למי ששוקל לחפש עבודה בהולנד ורוצה להבין את השוק. מתאים גם אם יש לכם שאלה נקודתית, אילוץ שתרצו להתייעץ עליו או כמה כיוונים שעדיין פתוחים.",
     action: "לבחירת מועד ולתשלום",
     longerSession: {
       action: "למחיר ולתיאום פגישה של 90 דקות בוואטסאפ",
@@ -80,13 +82,14 @@ const HE: Copy = {
     duration: "פגישה אחת של 45 דקות",
     items: [
       { title: "המלצה בכתב", text: "בשיחה אענה על השאלות שתביאו ואתן הערכה ראשונית של המצב שלכם בשוק ההולנדי. אחריה אשלח המלצה קצרה על כיוון שכדאי לבדוק." },
-      { title: "צעד ראשון לשבוע הקרוב", text: "בסיכום תמצאו פעולה שתוכלו לבצע בעצמכם והסבר למה להתחיל בה." },
+      { title: "צעד ראשון מעשי", text: "בסיכום תמצאו פעולה שתוכלו לבצע בעצמכם והסבר למה להתחיל בה." },
       { title: "אפשרות להמשך", text: "אם אציע ליווי נוסף, אפרט מה הוא כולל וכמה הוא עולה." },
     ],
   },
   working: {
     label: "ישיבת עבודה",
     title: "חברות יעד ותוכנית פנייה אישית",
+    audience: "למי שרוצה לבנות איתי אסטרטגיית חיפוש שאפשר ליישם. נעבוד יחד מבחירת תפקידים וחברות ועד לפנייה למעסיקים ולמעקב. אפשר להיפגש מרחוק או בהולנד.",
     action: "להזמנה",
     duration: "כשעתיים וחצי יחד, ועוד פגישת המשך של שעה. ההכנה, המחקר והעבודה שאחרי הפגישה כלולים במחיר.",
     items: [
@@ -102,6 +105,7 @@ const HE: Copy = {
   interview: {
     label: "סימולציית ראיון",
     title: "תשובות ממוקדות יותר לראיון הקרוב",
+    audience: "למי שכבר נמצא בתהליך גיוס ורוצה לחדד תשובות, לגבש גישה למשימת בית או להבין איך להתכונן לשלב הבא.",
     action: "להזמנה",
     duration: "פגישה אחת, בדרך כלל שעה וחצי",
     items: [
@@ -146,10 +150,12 @@ const EN: Copy = {
     "If your applications keep getting automatic replies or silence, we look at how employers hire, whom to approach and what to say. I draw on my own work as a headhunter.",
   ],
   svcHeading: "What would help you right now?",
+  audienceLabel: "Who it’s for",
   svcLead: "Start with a consultation if you’re choosing a direction. You can also buy a working session or mock interview directly. Payment completes your booking.",
   diagnosis: {
     label: "Diagnosis and roadmap",
-    title: "A direction for your search and a first step this week",
+    title: "An initial assessment and a direction for your search",
+    audience: "You’re considering a job search in the Netherlands and want a feel for the market. You may have a specific question, a constraint to talk through or a few possible directions to explore.",
     action: "Choose a time and pay",
     longerSession: {
       action: "Ask about pricing and availability for 90 minutes",
@@ -158,13 +164,14 @@ const EN: Copy = {
     duration: "One 45-minute consultation",
     items: [
       { title: "Written recommendation", text: "I’ll answer your specific questions and give you an initial assessment of where you stand in the Dutch market. After the call, I’ll send a short recommendation on a direction to explore." },
-      { title: "First step for this week", text: "The note sets out one action you can take yourself and why I’d start there." },
+      { title: "A practical first step", text: "The note sets out one action you can take yourself and why I’d start there." },
       { title: "Optional follow-up", text: "If I suggest further coaching, I explain what it covers and what it costs." },
     ],
   },
   working: {
     label: "Working session",
     title: "Target employers and a plan to reach them",
+    audience: "You want hands-on help building a search strategy you can use. We’ll work from choosing roles and employers through outreach and follow-up. We can meet online or in person in the Netherlands.",
     action: "Book now",
     duration: "About 2½ hours together, plus a separate one-hour follow-up. Preparation, research and work after the session are included.",
     items: [
@@ -180,6 +187,7 @@ const EN: Copy = {
   interview: {
     label: "Mock interview",
     title: "More focused answers for your upcoming interview",
+    audience: "You’re already in a hiring process and want to sharpen your interview answers, talk through your approach to a take-home assignment or get ready for the next round.",
     action: "Schedule",
     duration: "One live session, usually 90 minutes",
     items: [
@@ -224,10 +232,12 @@ const NL: Copy = {
     "Krijg je steeds standaardreacties of hoor je niets? Vanuit mijn werk als headhunter bekijken we hoe werkgevers werven, wie je kunt benaderen en wat je kunt schrijven.",
   ],
   svcHeading: "Waar heb je nu hulp bij nodig?",
+  audienceLabel: "Voor wie",
   svcLead: "Twijfel je over je richting? Begin met een adviesgesprek. Je kunt ook direct een werksessie of proefgesprek kopen. Met je betaling rond je de boeking af.",
   diagnosis: {
     label: "Diagnose en routekaart",
-    title: "Een richting voor je zoektocht en een eerste stap voor deze week",
+    title: "Een eerste inschatting en richting voor je zoektocht",
+    audience: "Je overweegt werk te zoeken in Nederland en wilt een beeld krijgen van de arbeidsmarkt. Misschien heb je een concrete vraag, een beperking waarover je wilt sparren of meerdere richtingen die je wilt verkennen.",
     action: "Kies een tijd en betaal",
     longerSession: {
       action: "Vraag via WhatsApp naar de prijs en beschikbaarheid voor 90 minuten",
@@ -236,13 +246,14 @@ const NL: Copy = {
     duration: "Eén adviesgesprek van 45 minuten",
     items: [
       { title: "Schriftelijk advies", text: "Ik beantwoord je concrete vragen en geef een eerste inschatting van je positie op de Nederlandse arbeidsmarkt. Na het gesprek krijg je een kort advies over een richting om te verkennen." },
-      { title: "Eerste stap voor deze week", text: "In het advies staat welke actie je zelf kunt ondernemen en waarom ik daarmee zou beginnen." },
+      { title: "Een praktische eerste stap", text: "In het advies staat welke actie je zelf kunt ondernemen en waarom ik daarmee zou beginnen." },
       { title: "Eventuele vervolgbegeleiding", text: "Als ik verdere begeleiding voorstel, leg ik uit wat die inhoudt en wat die kost." },
     ],
   },
   working: {
     label: "Werksessie",
     title: "Een lijst met passende werkgevers en een aanpak om ze te benaderen",
+    audience: "Je wilt samen een plan maken waarmee je gericht werk kunt zoeken. We gaan van het kiezen van functies en werkgevers tot het benaderen en opvolgen van contacten. Dat kan online of op locatie in Nederland.",
     action: "Boeken",
     duration: "Ongeveer 2,5 uur samen, plus een apart vervolggesprek van een uur. Voorbereiding, onderzoek en uitwerking na de sessie zijn inbegrepen.",
     items: [
@@ -258,6 +269,7 @@ const NL: Copy = {
   interview: {
     label: "Proefsollicitatie",
     title: "Gerichtere antwoorden voor je komende sollicitatiegesprek",
+    audience: "Je zit al in een sollicitatieprocedure en wilt je antwoorden aanscherpen, je aanpak voor een thuisopdracht bespreken of je voorbereiden op de volgende ronde.",
     action: "Inplannen",
     duration: "Eén gesprek, meestal anderhalf uur",
     items: [
@@ -383,8 +395,12 @@ const PRODUCTS = lang !== "he" ? [] : [
     <div class="coaching-grid">
       {services.map((service) => (
         <article id={"id" in service ? service.id : undefined} class:list={["coaching-card", { featured: service.featured }]}>
-          <span class="label" id={service.id === "book-diagnosis" ? "pick" : undefined}>{service.label}</span>
-          <h3>{service.title}</h3>
+          <p class="service-outcome" id={service.id === "book-diagnosis" ? "pick" : undefined}>{service.title}</p>
+          <h3>{service.label}</h3>
+          <div class="service-audience">
+            <h4>{C.audienceLabel}</h4>
+            <p>{service.audience}</p>
+          </div>
           <p class="price-line"><bdi class="price">{price(service.price)}</bdi> <span class="cur">{C.exclVat}</span></p>
           <VatTotal lang={lang} net={service.price} />
           <OfferScope lang={lang} kind="duration" duration={service.duration} items={service.items} />
@@ -399,7 +415,7 @@ const PRODUCTS = lang !== "he" ? [] : [
               <a class="buy" href={whatsapp(service.longerSession.message)}>{service.longerSession.action}</a>
             </p>
           )}
-          <a class:list={["btn", { "btn-primary": service.featured, "btn-ghost": !service.featured }]} href={service.href} aria-label={service.action + " · " + service.title}>{service.action}</a>
+          <a class:list={["btn", { "btn-primary": service.featured, "btn-ghost": !service.featured }]} href={service.href} aria-label={service.action + " · " + service.label}>{service.action}</a>
         </article>
       ))}
     </div>
@@ -544,7 +560,18 @@ const PRODUCTS = lang !== "he" ? [] : [
     font-family: var(--display); font-weight: var(--display-weight);
     font-size: 1.35rem; line-height: 1.2; margin: 0.4rem 0 1rem; color: var(--ink);
   }
-  .coaching-card .label, .row .label { color: var(--ink-3); }
+  .row .label { color: var(--ink-3); }
+  .service-outcome { margin: 0; color: var(--ink-2); font-size: 0.9rem; line-height: 1.45; }
+  .service-audience {
+    margin-block-end: 1rem;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 0.35rem;
+    background: var(--paper-2);
+    color: var(--ink);
+  }
+  .service-audience h4 { margin: 0 0 0.25rem; font-size: 1rem; font-weight: 700; }
+  .service-audience p { margin: 0; font-size: 0.95rem; line-height: 1.55; }
   .coaching-card > .btn, .row > .product-action { align-self: flex-start; margin-block-start: auto; white-space: nowrap; }
   .coaching-card > :has(+ .btn), .row > :has(+ .product-action) { margin-block-end: 1.2rem; }
   .price-line { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.45rem; margin: 0; }
