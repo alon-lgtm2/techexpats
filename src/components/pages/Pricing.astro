@@ -1,7 +1,4 @@
 ---
-import Book from "./Book.astro";
-import { getT } from "../../i18n";
-import ConsultationPayment from "../ConsultationPayment.astro";
 import Nav from "../Nav.astro";
 import Footer from "../Footer.astro";
 import CTA from "../CTA.astro";
@@ -9,7 +6,7 @@ import Testimonials from "../Testimonials.astro";
 import VatTotal from "../VatTotal.astro";
 import OfferScope from "../OfferScope.astro";
 import ProofWall from "../ProofWall.astro";
-import { BOOKING_URL, WHATSAPP_NUMBER, type Lang } from "../../i18n";
+import { localizePath, WHATSAPP_NUMBER, type Lang } from "../../i18n";
 import { testimonials } from "../../data/testimonials";
 import { coachingPrices, formatEuro } from "../../data/pricing";
 
@@ -17,7 +14,6 @@ interface Props { lang?: Lang }
 const { lang = "he" } = Astro.props;
 
 const LINKS = {
-  calendlyOrientation: BOOKING_URL,
   payWorkshop: "https://buy.stripe.com/bJe6oI6J6h1I7RS6UacEw01",
   paySevenADay: "https://buy.stripe.com/00wfZi1oM5j0dcc4M2cEw06",
   payEmployers: "https://buy.stripe.com/eVq00kaZm4eW3BCbaqcEw05",
@@ -31,14 +27,6 @@ const whatsapp = (message: string) =>
 // Real reviews, pulled from src/data/testimonials.ts so the page can never
 // quote something that is not on the site.
 const byName = (n: string) => testimonials.find((t) => t.name === n);
-const q = (n: string) => {
-  const qq = byName(n)?.quote as Record<string, string> | undefined;
-  return qq?.[lang] ?? qq?.en ?? "";
-};
-const role = (n: string) => byName(n)?.role ?? "";
-const avatar = (n: string) => byName(n)?.avatar ?? "";
-const short = (s: string, max = 260) => (s.length > max ? s.slice(0, s.lastIndexOf(" ", max)) + "…" : s);
-
 // ---------------------------------------------------------------------------
 // THE COPY, per language. Prices and links are shared; only the words differ.
 // Until 2026-10-20 this page was Hebrew only, so an English or Dutch reader
@@ -61,8 +49,6 @@ type Copy = {
   interview: ServiceCopy;
   vat: string;
   stageAlt: string; stageEyebrow: string; stageBody: string;
-  schedEyebrow: string; schedHeading: string; schedBody: string;
-  names: Record<string, string>;
   promiseEyebrow: string; promise1: string; promise2: string;
   factsEyebrow: string; facts: string[];
   tHeading: string; tSub: string;
@@ -82,11 +68,11 @@ const HE: Copy = {
   productsEyebrow: "מוצרים",
   productsLead: "לשימוש עצמאי, ללא פגישות אישיות.",
   svcHeading: "מה יעזור לכם עכשיו?",
-  svcLead: "מתלבטים לאן לכוון? התחילו בפגישת אבחון. אפשר גם להזמין ישיבת עבודה או סימולציית ראיון ישירות.",
+  svcLead: "מתלבטים לאן לכוון? התחילו בפגישת אבחון. אפשר גם לרכוש ישיבת עבודה או סימולציית ראיון ישירות. ההזמנה הושלמה רק אחרי התשלום.",
   diagnosis: {
     label: "אבחון ומפה",
     title: "לבחור כיוון",
-    action: "להזמנה",
+    action: "לבחירת מועד ולתשלום",
     longerSession: {
       action: "למחיר ולתיאום פגישה של 90 דקות בוואטסאפ",
       message: "היי אלון, מה המחיר של פגישת ייעוץ של 90 דקות ומתי נוכל להיפגש?",
@@ -128,10 +114,6 @@ const HE: Copy = {
   stageAlt: "אלון גילדוני מרצה מול קהל",
   stageEyebrow: "בערבים כאלה",
   stageBody: "בהרצאות הפתוחות אני מדבר על שוק העבודה בהולנד. בפגישה אישית אנחנו עובדים על החיפוש שלכם, ובסופה תקבלו גם משהו בכתב.",
-  schedEyebrow: "לקבוע",
-  schedHeading: "אבחון ומפה",
-  schedBody: "בוחרים מועד לפגישת אבחון של 45 דקות. אחריה תקבלו המלצה כתובה עם צעדים מעשיים.",
-  names: { "Reshef Katz": "רשף כץ", "Yair Sepunaru": "יאיר ספונארו" },
   promiseEyebrow: "על ההבטחה",
   promise1: "המחיר מכסה את הפגישות והתוצרים המפורטים בשירות שבחרתם. ההחלטה אם להציע משרה היא של המעסיק.",
   promise2: "<strong>בקבלה בלבד.</strong> אני עובד עם מספר קטן של אנשים עם ניסיון משמעותי, כדי לתת לכל אחד תשומת לב אמיתית. וזה גם לא מתאים לכולם: אם אתם מחפשים שמישהו “יחבר” אתכם לעבודה, או שמצב הוויזה דחוף ואין זמן לתהליך מסודר, אני אגיד לכם את זה בשיחה.",
@@ -164,11 +146,11 @@ const EN: Copy = {
     "If your applications keep getting automatic replies or silence, we look at how employers hire, whom to approach and what to say. I draw on my own work as a headhunter.",
   ],
   svcHeading: "What would help you right now?",
-  svcLead: "Start with a consultation if you’re choosing a direction. You can also book a working session or mock interview directly.",
+  svcLead: "Start with a consultation if you’re choosing a direction. You can also buy a working session or mock interview directly. Payment completes your booking.",
   diagnosis: {
     label: "Diagnosis and roadmap",
     title: "Choose your direction",
-    action: "Schedule",
+    action: "Choose a time and pay",
     longerSession: {
       action: "Ask about pricing and availability for 90 minutes",
       message: "Hi Alon, what is the price for a 90-minute consultation and when are you available?",
@@ -210,10 +192,6 @@ const EN: Copy = {
   stageAlt: "Alon speaking to an audience",
   stageEyebrow: "On evenings like this",
   stageBody: "In my free talks, I cover the Dutch job market. In a private session, we work on your search and you get a written takeaway.",
-  schedEyebrow: "Book",
-  schedHeading: "Diagnosis and roadmap",
-  schedBody: "Pick a time for your 45-minute session. Afterwards you will receive a short written recommendation with practical next steps.",
-  names: {},
   promiseEyebrow: "On the promise",
   promise1: "Your fee covers the sessions and deliverables listed for the service you choose. Hiring decisions remain with the employer.",
   promise2: "<strong>By selection only.</strong> I work with a small number of people with real experience, so each one gets genuine attention. And it is not for everyone: if you want someone to connect you to a job, or your visa situation is urgent and there is no time for a proper process, I will tell you so during our first conversation.",
@@ -246,11 +224,11 @@ const NL: Copy = {
     "Krijg je steeds standaardreacties of hoor je niets? Vanuit mijn werk als headhunter bekijken we hoe werkgevers werven, wie je kunt benaderen en wat je kunt schrijven.",
   ],
   svcHeading: "Waar heb je nu hulp bij nodig?",
-  svcLead: "Twijfel je over je richting? Begin met een adviesgesprek. Je kunt ook direct een werksessie of proefgesprek boeken.",
+  svcLead: "Twijfel je over je richting? Begin met een adviesgesprek. Je kunt ook direct een werksessie of proefgesprek kopen. Met je betaling rond je de boeking af.",
   diagnosis: {
     label: "Diagnose en routekaart",
     title: "Kies je richting",
-    action: "Inplannen",
+    action: "Kies een tijd en betaal",
     longerSession: {
       action: "Vraag via WhatsApp naar de prijs en beschikbaarheid voor 90 minuten",
       message: "Hoi Alon, wat kost een adviesgesprek van 90 minuten en wanneer heb je tijd?",
@@ -292,10 +270,6 @@ const NL: Copy = {
   stageAlt: "Alon spreekt voor een zaal",
   stageEyebrow: "Op avonden als deze",
   stageBody: "In mijn gratis lezingen bespreek ik de Nederlandse arbeidsmarkt. In een persoonlijk gesprek werken we aan jouw zoektocht en krijg je na afloop iets op papier.",
-  schedEyebrow: "Plannen",
-  schedHeading: "Diagnose en routekaart",
-  schedBody: "Kies een moment voor je adviesgesprek van 45 minuten. Daarna krijg je een kort schriftelijk advies met concrete vervolgstappen.",
-  names: {},
   promiseEyebrow: "Over de belofte",
   promise1: "Je betaalt voor de gesprekken en de materialen bij de gekozen dienst. De werkgever beslist over een aanbod.",
   promise2: "<strong>Alleen op selectie.</strong> Ik werk met een klein aantal mensen met echte ervaring, zodat ieder echte aandacht krijgt. En het past niet bij iedereen: zoek je iemand die je aan een baan koppelt, of is je visumsituatie zo urgent dat er geen tijd is voor een zorgvuldig traject, dan zeg ik dat tijdens ons eerste gesprek.",
@@ -312,18 +286,38 @@ const NL: Copy = {
 
 const C: Copy = lang === "en" ? EN : lang === "nl" ? NL : HE;
 const sevenADay = {
-  he: "בפורטל תמצאו את חומרי החיפוש שהכנו עבורכם. ב־Seven a Day תשתמשו בהם בשוטף. בחרו עד שבע פעולות ממוקדות ביום, סמנו מה ביצעתם וקבעו למי לחזור. שלושה חודשי שימוש כלולים בישיבת העבודה.",
-  en: "Your portal holds the materials we build for you. Use Seven a Day to put them to work. Plan up to seven focused actions a day, track what you’ve done and decide who to follow up with. The working session includes three months of access.",
-  nl: "In je portaal vind je de materialen die we voor je maken. Met Seven a Day gebruik je ze in je dagelijkse zoektocht. Plan maximaal zeven gerichte acties per dag, houd bij wat je hebt gedaan en bepaal wie je opvolgt. Bij de werksessie krijg je drie maanden toegang.",
+  he: {
+    intro: "הפורטל האישי מרכז את החומרים שנכין בישיבת העבודה. Seven a Day עוזרת להפוך את רשימת חברות היעד לתוכנית עבודה יומית. שלושה חודשי גישה כלולים בישיבת העבודה.",
+    items: [
+      ["בוחרים פעולות להיום", "תכננו עד שבע פעולות ממוקדות. למשל, לבדוק מי מוביל צוות שמעניין אתכם, לשלוח פנייה ראשונה או לחזור למי שכבר ענה."],
+      ["שומרים את ההקשר לכל חברה", "תעדו למי פניתם, מה כתבתם ומה ענו, כדי שהפנייה הבאה תמשיך מאותה נקודה."],
+      ["מחליטים מה לעשות בהמשך", "קבעו את הפעולה הבאה מול כל חברה. אפשר להשהות מעסיק לכמה ימים או לשמור ליד עד שיגיע הזמן לבדוק אותו."],
+    ],
+  },
+  en: {
+    intro: "Your personal portal holds the materials we prepare in the working session. Seven a Day turns your target employer list into daily actions. The working session includes three months of access.",
+    items: [
+      ["Pick today’s actions", "Plan up to seven focused actions, such as finding out who leads a team, sending a first message or following up on a reply."],
+      ["Keep the context for each employer", "Record who you contacted, what you said and how they replied so you can pick up where you left off."],
+      ["Decide what happens next", "Set the next action for each company. Pause an employer for a few days or save a lead until you’re ready to explore it."],
+    ],
+  },
+  nl: {
+    intro: "Je persoonlijke portaal bevat de materialen die we in de werksessie voorbereiden. Met Seven a Day vertaal je je werkgeverslijst naar dagelijkse acties. Bij de werksessie krijg je drie maanden toegang.",
+    items: [
+      ["Kies je acties voor vandaag", "Plan maximaal zeven gerichte acties, zoals uitzoeken wie een team leidt, een eerste bericht sturen of reageren op een antwoord."],
+      ["Bewaar de context per werkgever", "Houd bij wie je hebt benaderd, wat je hebt geschreven en welk antwoord je kreeg. Zo pak je de draad makkelijk weer op."],
+      ["Bepaal je volgende stap", "Leg per werkgever vast wat je hierna doet. Zet een bedrijf een paar dagen op pauze of bewaar een tip om later te bekijken."],
+    ],
+  },
 }[lang];
 
 const services = [
-  { ...C.diagnosis, review: byName("Daniel Tabib"), price: coachingPrices.diagnosis, href: "#book-diagnosis", featured: false },
+  { ...C.diagnosis, id: "book-diagnosis", review: byName("Daniel Tabib"), price: coachingPrices.diagnosis, href: localizePath("/book/consultation", lang), featured: false },
   { ...C.working, review: byName("Liat Mendelson"), price: coachingPrices.working, href: LINKS.payProfile, featured: true },
   { ...C.interview, id: "mock-interview", review: byName("Yair Sepunaru"), price: coachingPrices.interview, href: LINKS.payInterview, featured: false },
 ];
 const price = (amount: number) => formatEuro(amount, lang);
-const who = (n: string) => C.names[n] ?? n;
 
 const PRODUCTS = lang !== "he" ? [] : [
   {
@@ -363,7 +357,7 @@ const PRODUCTS = lang !== "he" ? [] : [
 ];
 ---
 
-<Nav lang={lang} />
+<Nav lang={lang} showBookingCta={false} />
 
 <section class="hero section">
   <div class="container hero-grid">
@@ -373,7 +367,6 @@ const PRODUCTS = lang !== "he" ? [] : [
       <p class="lead">{C.lead}</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="#coaching">{C.heroCta}</a>
-        <a class="btn btn-ghost" href="#book-diagnosis">{getT(lang).book.pick}</a>
       </div>
     </div>
     <figure class="hero-portrait">
@@ -390,7 +383,7 @@ const PRODUCTS = lang !== "he" ? [] : [
     <div class="coaching-grid">
       {services.map((service) => (
         <article id={"id" in service ? service.id : undefined} class:list={["coaching-card", { featured: service.featured }]}>
-          <span class="label">{service.label}</span>
+          <span class="label" id={service.id === "book-diagnosis" ? "pick" : undefined}>{service.label}</span>
           <h3>{service.title}</h3>
           <p class="price-line"><bdi class="price">{price(service.price)}</bdi> <span class="cur">{C.exclVat}</span></p>
           <VatTotal lang={lang} net={service.price} />
@@ -417,7 +410,12 @@ const PRODUCTS = lang !== "he" ? [] : [
 <section class="section" id="seven-a-day" aria-labelledby="seven-a-day-heading">
   <div class="container">
     <h2 class="display-md" id="seven-a-day-heading">Seven a Day</h2>
-    <p class="col-lead">{sevenADay}</p>
+    <p class="col-lead">{sevenADay.intro}</p>
+    <ul class="seven-features">
+      {sevenADay.items.map(([heading, detail]) => (
+        <li><h3>{heading}</h3><p>{detail}</p></li>
+      ))}
+    </ul>
   </div>
 </section>
 
@@ -468,30 +466,6 @@ const PRODUCTS = lang !== "he" ? [] : [
   </figcaption>
 </figure>
 
-<Book lang={lang} />
-
-<!-- SCHEDULER -->
-<section class="section alt" id="book-diagnosis">
-  <div class="container" id="pick">
-    <div class="split">
-      <div class="col">
-        <span class="eyebrow">{C.schedEyebrow}</span>
-        <h2 class="display-md">{C.schedHeading}</h2>
-        <p class="body">{C.schedBody}</p>
-        <ConsultationPayment lang={lang} />
-        <a class="buy booking-link" href={LINKS.calendlyOrientation}>{C.diagnosis.action}</a>
-        <div class="calendly-inline-widget booking-widget" data-url={LINKS.calendlyOrientation}></div>
-      </div>
-      <div class="col">
-        <blockquote class="pull small">
-          <p>{short(q("Reshef Katz"), 220)}</p>
-          <cite><img src={avatar("Reshef Katz")} alt="" loading="lazy" /><span class="who">{who("Reshef Katz")}<span>{role("Reshef Katz")}</span></span></cite>
-        </blockquote>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="section">
   <div class="container">
     <div class="split">
@@ -510,7 +484,6 @@ const PRODUCTS = lang !== "he" ? [] : [
   </div>
 </section>
 
-<script is:inline async src="https://assets.calendly.com/assets/external/widget.js"></script>
 
 <Testimonials lang={lang} limit={3} source="coaching" excludeNames={["Eva Bishara Khoury", "Reshef Katz", ...services.map((service) => service.review?.name ?? "")]} heading={C.tHeading} sub={C.tSub} />
 
@@ -553,7 +526,7 @@ const PRODUCTS = lang !== "he" ? [] : [
   .start-h { margin: 0.6rem 0 1.2rem; max-width: 22ch; }
   .col-lead { color: var(--ink-3); font-size: 0.95rem; margin: 0.6rem 0 1.6rem; }
 
-  #coaching, #book-diagnosis { scroll-margin-top: 5rem; }
+  #coaching, #book-diagnosis, #pick { scroll-margin-top: 5rem; }
   .coaching-grid, .product-grid { display: grid; gap: 1rem; }
   @media (min-width: 820px) {
     .coaching-grid, .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -587,9 +560,15 @@ const PRODUCTS = lang !== "he" ? [] : [
   .vat-note { margin: 1.2rem 0 0; font-size: 0.84rem; color: var(--ink-3); }
   .audience { padding-block: calc(var(--section) * 0.65); }
 
+  .seven-features { display: grid; gap: 1rem; padding: 0; list-style: none; }
+  .seven-features li { padding-block-start: 1rem; border-top: 1px solid var(--line); }
+  .seven-features h3 { margin-block-end: 0.4rem; font-size: 1.05rem; }
+  .seven-features p { color: var(--ink-2); }
+  @media (min-width: 820px) {
+    .seven-features { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+  }
+
   .hero-cta { margin-top: 1.65rem; }
-  .booking-widget { width: 100%; height: 660px; }
-  .booking-link { margin-bottom: 0.75rem; }
   /* stage band */
   .stage { margin: 0; position: relative; background: #0c0c0c; }
   .stage img { width: 100%; height: auto; aspect-ratio: 1400 / 349; object-fit: cover; filter: grayscale(1) contrast(1.05); }
@@ -603,14 +582,6 @@ const PRODUCTS = lang !== "he" ? [] : [
   .stage p { position: relative; color: #fff; margin-top: 0.45rem; max-width: 58ch; font-size: 0.93rem; line-height: 1.6; }
   @media (max-width: 700px) { .stage img { aspect-ratio: 3 / 2; } .stage p { font-size: 0.84rem; } }
 
-  .pull { margin: 0; max-width: 62ch; }
-  .pull p { font-family: var(--display); font-weight: var(--display-weight); font-size: clamp(1.25rem, 2.4vw, 1.75rem); line-height: 1.4; color: var(--ink); margin: 0; }
-  .pull cite { display: flex; align-items: center; gap: 0.75rem; margin-top: 1.2rem; font-style: normal; font-size: 0.88rem; color: var(--ink-2); font-weight: 600; }
-  .pull cite img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; flex: none; }
-  .pull cite .who { display: block; }
-  .pull cite span { display: block; color: var(--ink-3); font-weight: 400; }
-  .pull.small { margin-bottom: 2.2rem; }
-  .pull.small p { font-size: clamp(1.05rem, 1.8vw, 1.25rem); }
 
   .facts { list-style: none; display: grid; gap: 0.55rem; margin: 1.2rem 0 0; padding: 0; }
   .facts li { position: relative; padding-inline-start: 1.1rem; color: var(--ink-2); font-size: 0.93rem; }

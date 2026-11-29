@@ -1,0 +1,45 @@
+---
+import Base from "../../layouts/Base.astro";
+import Nav from "../Nav.astro";
+import Footer from "../Footer.astro";
+import ConsultationPayment from "../ConsultationPayment.astro";
+import { BOOKING_URL, getT, localizePath, type Lang } from "../../i18n";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const heading = {
+  he: "קביעת פגישת אבחון ומפה",
+  en: "Book a diagnosis and roadmap session",
+  nl: "Boek je diagnose en routekaart",
+}[lang];
+const pricesLabel = {
+  he: "חזרה לשירותים ולמחירים",
+  en: "Back to services and prices",
+  nl: "Terug naar diensten en tarieven",
+}[lang];
+const summary = getT(lang).book.sub;
+---
+
+<Base lang={lang} title={heading + " | TechExpats"} description={summary} noindex>
+  <Nav lang={lang} showBookingCta={false} />
+  <section class="section">
+    <div class="container">
+      <a href={localizePath("/book#book-diagnosis", lang)}>{pricesLabel}</a>
+      <h1 class="display-lg">{heading}</h1>
+      <p class="lead">{summary}</p>
+      <ConsultationPayment lang={lang} />
+      <div class="calendly-inline-widget" data-url={BOOKING_URL}></div>
+      <a href={BOOKING_URL}>Calendly ↗</a>
+    </div>
+  </section>
+  <Footer lang={lang} />
+  <script is:inline async src="https://assets.calendly.com/assets/external/widget.js"></script>
+</Base>
+
+<style>
+  h1 { margin-block: 0.8rem; }
+  .calendly-inline-widget { width: 100%; height: 720px; margin-block: 1.25rem; }
+  @media (max-width: 620px) {
+    .calendly-inline-widget { height: 900px; min-width: 0; }
+  }
+</style>

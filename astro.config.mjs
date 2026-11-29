@@ -33,6 +33,7 @@ export default defineConfig({
       // four-way theme switcher and /portal-example is a demo.
       filter: (page) =>
         !/\/pricing\/?$/.test(page) &&
+        !page.includes('/book/consultation') &&
         !page.includes('/designs') &&
         !page.includes('/portal-example') &&
         !page.includes('/summer-plan'),

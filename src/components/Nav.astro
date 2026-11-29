@@ -2,8 +2,8 @@
 import { getT, localizePath, LANGS, LANG_LABELS, DEFAULT_LANG, type Lang } from "../i18n";
 import { ROUTES } from "../i18n/routes";
 
-interface Props { lang?: Lang; localePaths?: Record<string, string> }
-const { lang = "en", localePaths } = Astro.props;
+interface Props { lang?: Lang; localePaths?: Record<string, string>; showBookingCta?: boolean }
+const { lang = "en", localePaths, showBookingCta = true } = Astro.props;
 const t = getT(lang);
 
 // path without the locale prefix, so the switcher keeps you on the same page
@@ -79,7 +79,7 @@ const links = [
       </button>
       <!-- The short label: the long "book a diagnosis and roadmap" wrapped to
            four lines inside the bar at 1440px (2026-10-28). -->
-      <a href={localizePath("/book#book-diagnosis", lang)} class="btn btn-primary nav-cta">{t.nav.startSearch} <span class="arrow">&rarr;</span></a>
+      {showBookingCta && <a href={localizePath("/book#book-diagnosis", lang)} class="btn btn-primary nav-cta">{t.nav.startSearch} <span class="arrow">&rarr;</span></a>}
       <button class="burger" aria-label="Menu" aria-expanded="false" id="burger">
         <span></span><span></span>
       </button>
@@ -88,7 +88,7 @@ const links = [
 
   <nav class="mobile" id="mobile-menu" aria-label="Mobile">
     {links.map((l) => <a href={localizePath(l.href, lang)}>{l.label}</a>)}
-    <a href={localizePath("/book#book-diagnosis", lang)} class="mobile-cta">{t.cta.book} <span class="arrow">&rarr;</span></a>
+    {showBookingCta && <a href={localizePath("/book#book-diagnosis", lang)} class="mobile-cta">{t.cta.book} <span class="arrow">&rarr;</span></a>}
   </nav>
 </header>
 
