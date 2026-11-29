@@ -1,7 +1,7 @@
 ---
 import { getT, localizePath, type Lang } from "../i18n";
-interface Props { lang?: Lang; heading?: string; body?: string; eyebrow?: string }
-const { lang = "en", heading, body, eyebrow } = Astro.props;
+interface Props { lang?: Lang; heading?: string; body?: string; eyebrow?: string; contactLabel?: string }
+const { lang = "en", heading, body, eyebrow, contactLabel } = Astro.props;
 const t = getT(lang);
 ---
 
@@ -15,7 +15,11 @@ const t = getT(lang);
       </div>
       <div class="cta-actions">
         <a href={localizePath("/book#book-diagnosis", lang)} class="btn btn-primary">{t.cta.book}</a>
-        <a href={localizePath("/book#coaching", lang)} class="btn btn-ghost">{t.cta.prices}</a>
+        {contactLabel ? (
+          <a href={localizePath("/contact", lang)} class="btn btn-ghost">{contactLabel}</a>
+        ) : (
+          <a href={localizePath("/book#coaching", lang)} class="btn btn-ghost">{t.cta.prices}</a>
+        )}
       </div>
     </div>
   </div>

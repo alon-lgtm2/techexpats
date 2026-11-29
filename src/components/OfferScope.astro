@@ -6,13 +6,14 @@ interface Props {
   kind: "duration" | "access";
   duration: string;
   aligned?: boolean;
+  accordionName?: string;
   items: { title: string; text: string }[];
 }
-const { lang, kind, duration, items, aligned = false } = Astro.props;
+const { lang, kind, duration, items, aligned = false, accordionName } = Astro.props;
 const labels = {
-  he: { duration: "כמה זמן נפגשים", access: "משך ואופן השימוש", includes: kind === "duration" ? "עם מה אתם יוצאים מהפגישה" : "מה מקבלים" },
-  en: { duration: "Time together", access: "Access", includes: kind === "duration" ? "What you’ll take away from the session" : "What you get" },
-  nl: { duration: "Tijd samen", access: "Toegang", includes: kind === "duration" ? "Wat je aan de sessie overhoudt" : "Wat je krijgt" },
+  he: { duration: "כמה זמן נפגשים", access: "משך ואופן השימוש", includes: kind === "duration" ? "עם מה אתם יוצאים מהפגישה?" : "מה מקבלים" },
+  en: { duration: "Time together", access: "Access", includes: kind === "duration" ? "What will you take away from the session?" : "What you get" },
+  nl: { duration: "Tijd samen", access: "Toegang", includes: kind === "duration" ? "Wat houd je aan de sessie over?" : "Wat je krijgt" },
 }[lang];
 ---
 
@@ -22,8 +23,23 @@ const labels = {
     <dd>{duration}</dd>
   </div>
   <div>
-    <dt>{labels.includes}</dt>
-    <dd><ul>{items.map((item) => <li><strong>{item.title}</strong> <span>{item.text}</span></li>)}</ul></dd>
+    <dt class:list={{ "session-includes": kind === "duration" }}>{labels.includes}</dt>
+    <dd>
+      <ul class:list={{ "accordion-items": accordionName }}>
+        {items.map((item) => (
+          <li>
+            {accordionName ? (
+              <details name={accordionName}>
+                <summary>{item.title}<span class="disclosure" aria-hidden="true"></span></summary>
+                <p>{item.text}</p>
+              </details>
+            ) : (
+              <><strong>{item.title}</strong> <span>{item.text}</span></>
+            )}
+          </li>
+        ))}
+      </ul>
+    </dd>
   </div>
 </dl>
 
@@ -37,5 +53,31 @@ const labels = {
   dd { margin: 0; font-size: 0.95rem; line-height: 1.55; color: var(--ink-2); }
   ul { display: grid; gap: 0.8rem; margin: 0; padding: 0; list-style: none; }
   li strong { display: block; margin-block-end: 0.15rem; line-height: 1.35; text-wrap: balance; color: var(--ink); }
-  li span { display: block; text-wrap: pretty; }
+  li > span { display: block; text-wrap: pretty; }
+  .session-includes {
+    text-decoration: underline;
+    text-underline-offset: 0.19em;
+    text-decoration-thickness: 0.08em;
+    margin-block-end: 0.55rem;
+  }
+  .accordion-items { gap: 0; }
+  .accordion-items li { border-block-end: 1px solid var(--line); }
+  summary {
+    display: flex;
+    min-height: 2rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-block: 0.29rem;
+    cursor: pointer;
+    color: var(--ink);
+    font-weight: 650;
+    line-height: 1.35;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
+  .disclosure { flex-shrink: 0; color: var(--ink-2); }
+  .disclosure::before { content: "+"; }
+  details[open] .disclosure::before { content: "−"; }
+  details p { margin: 0 0 0.55rem; text-wrap: pretty; }
 </style>

@@ -305,6 +305,7 @@ const services = [
   { ...C.working, review: byName("Liat Mendelson"), price: coachingPrices.working, href: LINKS.payProfile, color: "strategy" },
   { ...C.interview, id: "mock-interview", review: byName("Yair Sepunaru"), price: coachingPrices.interview, href: LINKS.payInterview, color: "interview" },
 ];
+const contactLabel = { he: "ליצירת קשר", en: "Contact us", nl: "Neem contact op" }[lang];
 const price = (amount: number) => formatEuro(amount, lang);
 
 const PRODUCTS = lang !== "he" ? [] : [
@@ -381,10 +382,16 @@ const PRODUCTS = lang !== "he" ? [] : [
             <p class="price-line"><bdi class="price">{price(service.price)}</bdi> <span class="cur">{C.exclVat}</span></p>
             <VatTotal lang={lang} net={service.price} />
           </div>
-          <OfferScope lang={lang} kind="duration" aligned duration={service.duration} items={service.items} />
+          <OfferScope lang={lang} kind="duration" aligned accordionName={service.color === "strategy" ? "working-session-topics" : undefined} duration={service.duration} items={service.items} />
           <div class="service-proof">
             {service.review?.pricingExcerpt && (
-              <blockquote class="buyer-quote">“{service.review.pricingExcerpt[lang]}”</blockquote>
+              <figure class="buyer-quote">
+                <blockquote>“{service.review.pricingExcerpt[lang]}”</blockquote>
+                <figcaption>
+                  {service.review.avatar && <img src={service.review.avatar} alt="" width="32" height="32" loading="lazy" />}
+                  <bdi>{service.review.name}</bdi>
+                </figcaption>
+              </figure>
             )}
           </div>
           <a class="btn service-action" href={service.href} aria-label={C.bookingAction + " · " + service.label}>{C.bookingAction}</a>
@@ -474,10 +481,11 @@ const PRODUCTS = lang !== "he" ? [] : [
 </section>
 
 
-<Testimonials lang={lang} limit={3} source="coaching" excludeNames={["Eva Bishara Khoury", "Reshef Katz", ...services.map((service) => service.review?.name ?? "")]} heading={C.tHeading} anonymous />
+<Testimonials lang={lang} limit={3} source="coaching" excludeNames={["Eva Bishara Khoury", "Reshef Katz", ...services.map((service) => service.review?.name ?? "")]} heading={C.tHeading} quoted />
 
 <CTA
   lang={lang}
+  contactLabel={contactLabel}
   eyebrow={lang === "he" ? "שיחת היכרות עם השוק" : undefined}
   heading={lang === "he" ? "לאן הקריירה שלך הולכת?" : undefined}
   body={lang === "he" ? "בפגישת אבחון ומפה נסתכל על החיפוש שלך בשוק ההולנדי. אחרי השיחה תקבלי המלצה כתובה על כיוון שכדאי לבדוק וצעד ראשון שתוכלי לעשות בעצמך." : undefined}
@@ -570,6 +578,15 @@ const PRODUCTS = lang !== "he" ? [] : [
     font-size: 0.94rem;
     line-height: 1.55;
   }
+  .buyer-quote figcaption {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-block-start: 0.55rem;
+    color: var(--ink);
+    font-weight: 650;
+  }
+  .buyer-quote img { border-radius: 50%; object-fit: cover; }
   .coaching-card .service-action {
     align-self: end;
     min-height: 3rem;
