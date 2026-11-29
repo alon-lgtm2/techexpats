@@ -10,8 +10,9 @@ interface Props {
   excludeNames?: readonly string[];
   heading?: string;
   sub?: string;
+  anonymous?: boolean;
 }
-const { lang = "en", limit = 6, source, excludeNames = [], heading, sub } = Astro.props;
+const { lang = "en", limit = 6, source, excludeNames = [], heading, sub, anonymous = false } = Astro.props;
 const t = getT(lang);
 
 const pool = testimonials.filter((review) =>
@@ -33,12 +34,12 @@ const items = pool.slice(0, limit).map((r) => ({
   <div class="container">
     <span class="eyebrow">{t.testimonials.eyebrow}</span>
     <h2 class="display-lg sec-h">{heading ?? t.testimonials.heading}</h2>
-    <p class="sec-sub">{sub ?? t.testimonials.sub}</p>
+    {(!anonymous || sub) && <p class="sec-sub">{sub ?? t.testimonials.sub}</p>}
     <div class="grid">
       {items.map((r) => (
         <figure class="card">
-          <blockquote>{r.quote}</blockquote>
-          <figcaption>
+          <blockquote class:list={{ "anonymous-quote": anonymous }}>{anonymous ? `“${r.quote}”` : r.quote}</blockquote>
+          {!anonymous && <figcaption>
             <span class="avatar" aria-hidden="true">
               {r.avatar ? <img src={r.avatar} alt="" loading="lazy" /> : <span>{r.initials}</span>}
             </span>
@@ -47,7 +48,7 @@ const items = pool.slice(0, limit).map((r) => ({
               {r.role && <span class="role">{r.role}</span>}
               <span class="src label">{r.source}</span>
             </span>
-          </figcaption>
+          </figcaption>}
         </figure>
       ))}
     </div>
@@ -68,6 +69,7 @@ const items = pool.slice(0, limit).map((r) => ({
     font-size: 0.98rem; line-height: 1.65; color: var(--ink-2);
     display: -webkit-box; -webkit-line-clamp: 7; -webkit-box-orient: vertical; overflow: hidden;
   }
+  .anonymous-quote { display: block; overflow: visible; }
   figcaption { display: flex; align-items: center; gap: 0.85rem; margin-top: auto; }
   .avatar {
     width: 2.6rem; height: 2.6rem; flex-shrink: 0; overflow: hidden;

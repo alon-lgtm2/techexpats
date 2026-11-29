@@ -5,9 +5,10 @@ interface Props {
   lang: Lang;
   kind: "duration" | "access";
   duration: string;
+  aligned?: boolean;
   items: { title: string; text: string }[];
 }
-const { lang, kind, duration, items } = Astro.props;
+const { lang, kind, duration, items, aligned = false } = Astro.props;
 const labels = {
   he: { duration: "כמה זמן נפגשים", access: "משך ואופן השימוש", includes: "מה מקבלים" },
   en: { duration: "Time together", access: "Access", includes: "What you get" },
@@ -15,15 +16,23 @@ const labels = {
 }[lang];
 ---
 
-<dl class="scope">
-  <dt>{labels[kind]}</dt>
-  <dd>{duration}</dd>
-  <dt>{labels.includes}</dt>
-  <dd><ul>{items.map((item) => <li><strong>{item.title}</strong> <span>{item.text}</span></li>)}</ul></dd>
+<dl class:list={["scope", { aligned }]}>
+  <div>
+    <dt>{labels[kind]}</dt>
+    <dd>{duration}</dd>
+  </div>
+  <div>
+    <dt>{labels.includes}</dt>
+    <dd><ul>{items.map((item) => <li><strong>{item.title}</strong> <span>{item.text}</span></li>)}</ul></dd>
+  </div>
 </dl>
 
 <style>
   .scope { margin: 1.15rem 0 0; border-top: 1px solid var(--line); }
+  @media (min-width: 820px) {
+    .aligned { display: grid; grid-row: span 2; grid-template-rows: subgrid; }
+    .aligned > div + div > dt { margin-block-start: 0; }
+  }
   dt { margin-block: 0.9rem 0.25rem; font-size: 0.95rem; font-weight: 700; color: var(--ink); }
   dd { margin: 0; font-size: 0.95rem; line-height: 1.55; color: var(--ink-2); }
   ul { display: grid; gap: 0.8rem; margin: 0; padding: 0; list-style: none; }

@@ -5,8 +5,7 @@ import CTA from "../CTA.astro";
 import Testimonials from "../Testimonials.astro";
 import VatTotal from "../VatTotal.astro";
 import OfferScope from "../OfferScope.astro";
-import ProofWall from "../ProofWall.astro";
-import { localizePath, WHATSAPP_NUMBER, type Lang } from "../../i18n";
+import { localizePath, type Lang } from "../../i18n";
 import { testimonials } from "../../data/testimonials";
 import { coachingPrices, formatEuro } from "../../data/pricing";
 
@@ -20,9 +19,6 @@ const LINKS = {
   payInterview: "https://buy.stripe.com/8x25kE8ReaDk0pqa6mcEw08",
   payProfile: "https://buy.stripe.com/fZu9AU9VifXE0pqfqGcEw03",
 };
-
-const whatsapp = (message: string) =>
-  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 
 // Real reviews, pulled from src/data/testimonials.ts so the page can never
 // quote something that is not on the site.
@@ -44,92 +40,87 @@ type Copy = {
   productsEyebrow?: string; productsLead?: string;
   startEyebrow?: string; startHeading?: string; startBody?: string[];
   svcHeading: string; svcLead: string; audienceLabel: string;
-  diagnosis: ServiceCopy & { longerSession: { action: string; message: string } };
+  diagnosis: ServiceCopy;
   working: ServiceCopy;
   interview: ServiceCopy;
   vat: string;
   stageAlt: string; stageEyebrow: string; stageBody: string;
   promiseEyebrow: string; promise1: string; promise2: string;
   factsEyebrow: string; facts: string[];
-  tHeading: string; tSub: string;
+  tHeading: string;
 };
 
 const HE: Copy = {
   eyebrow: "מחירים ומה כלול",
   h1a: "ליווי קריירה ",
   h1b: "בהולנד.",
-  lead: "פגישת ייעוץ, ישיבת עבודה לבניית החיפוש או סימולציית ראיון. נפגשים אונליין או באמסטרדם, בעברית, באנגלית או בהולנדית.",
+  lead: "פגישת ייעוץ, ישיבת עבודה לבניית החיפוש או סימולציית ראיון. אפשר להיפגש אונליין או באמסטרדם, בעברית, באנגלית או בהולנדית.",
   heroCta: "לשירותים ולמחירים",
   portraitAlt: "אלון גילדוני",
   portraitName: "אלון גילדוני",
-  portraitCap: "הזמן שאתם קונים כאן הוא שלי",
+  portraitCap: "הליווי האישי שלי לאורך החיפוש",
 
   exclVat: "לפני מע״מ",
-  productsEyebrow: "מוצרים",
+  productsEyebrow: "מוצרים משלימים",
   productsLead: "לשימוש עצמאי, ללא פגישות אישיות.",
-  svcHeading: "מה יעזור לכם עכשיו?",
+  svcHeading: "מה יעזור לך עכשיו?",
   audienceLabel: "למי זה מתאים",
-  svcLead: "מתלבטים לאן לכוון? התחילו בפגישת אבחון. אפשר גם לרכוש ישיבת עבודה או סימולציית ראיון ישירות. ההזמנה הושלמה רק אחרי התשלום.",
+  svcLead: "מתלבטת לאן לכוון? התחילי בפגישת אבחון. אפשר גם לרכוש ישיבת עבודה או סימולציית ראיון ישירות. ההזמנה הושלמה רק אחרי התשלום.",
   diagnosis: {
     label: "אבחון ומפה",
     title: "תמונת מצב ראשונית וכיוון לחיפוש",
-    audience: "למי ששוקל לחפש עבודה בהולנד ורוצה להבין את השוק. מתאים גם אם יש לכם שאלה נקודתית, אילוץ שתרצו להתייעץ עליו או כמה כיוונים שעדיין פתוחים.",
+    audience: "אם את שוקלת לחפש עבודה בהולנד ורוצה להבין את השוק, יש לך שאלה נקודתית או אילוץ שתרצי להתייעץ עליו, או שאת בוחנת כמה כיוונים.",
     action: "לבחירת מועד ולתשלום",
-    longerSession: {
-      action: "למחיר ולתיאום פגישה של 90 דקות בוואטסאפ",
-      message: "היי אלון, מה המחיר של פגישת ייעוץ של 90 דקות ומתי נוכל להיפגש?",
-    },
     duration: "פגישה אחת של 45 דקות",
     items: [
-      { title: "המלצה בכתב", text: "בשיחה אענה על השאלות שתביאו ואתן הערכה ראשונית של המצב שלכם בשוק ההולנדי. אחריה אשלח המלצה קצרה על כיוון שכדאי לבדוק." },
-      { title: "צעד ראשון מעשי", text: "בסיכום תמצאו פעולה שתוכלו לבצע בעצמכם והסבר למה להתחיל בה." },
+      { title: "המלצה בכתב", text: "בשיחה אענה על השאלות שתביאי ואתן הערכה ראשונית של המצב שלך בשוק ההולנדי. אחריה אשלח המלצה קצרה על כיוון שכדאי לבדוק." },
+      { title: "צעד ראשון מעשי", text: "בסיכום תמצאי פעולה שתוכלי לבצע בעצמך והסבר למה להתחיל בה." },
       { title: "אפשרות להמשך", text: "אם אציע ליווי נוסף, אפרט מה הוא כולל וכמה הוא עולה." },
     ],
   },
   working: {
     label: "ישיבת עבודה",
     title: "חברות יעד ותוכנית פנייה אישית",
-    audience: "למי שרוצה לבנות איתי אסטרטגיית חיפוש שאפשר ליישם. נעבוד יחד מבחירת תפקידים וחברות ועד לפנייה למעסיקים ולמעקב. אפשר להיפגש מרחוק או בהולנד.",
+    audience: "אם את רוצה לבנות איתי אסטרטגיית חיפוש שתוכלי ליישם. נעבוד יחד מבחירת תפקידים וחברות ועד לפנייה למעסיקים ולמעקב. אפשר להיפגש מרחוק או בהולנד.",
     action: "להזמנה",
     duration: "כשעתיים וחצי יחד, ועוד פגישת המשך של שעה. ההכנה, המחקר והעבודה שאחרי הפגישה כלולים במחיר.",
     items: [
-      { title: "דו״ח אישי מלא", text: "תקבלו ניתוח של הניסיון שלכם מול השוק ההולנדי, סדר עדיפויות בין תפקידים ומעסיקים, והמלצות שאפשר להתחיל ליישם מיד." },
+      { title: "דו״ח אישי מלא", text: "תקבלי ניתוח של הניסיון שלך מול השוק ההולנדי, סדר עדיפויות בין תפקידים ומעסיקים, והמלצות שאפשר להתחיל ליישם מיד." },
       { title: "פורטל אישי", text: "הדו״ח, פרופיל התפקיד, רשימת החברות, חומרי הפנייה וההמלצות לעריכת קורות החיים מרוכזים במקום אחד." },
-      { title: "פרופיל מקצועי", text: "ננסח יחד הצגה עצמית קצרה שמחברת בין התפקיד שאתם רוצים, הבעיות שאתם פותרים והניסיון שמוכיח זאת." },
-      { title: "רשימת מעסיקים אישית", text: "לכל חברה תקבלו הסבר למה היא מתאימה, שם של איש קשר אחד לפחות ומה מהניסיון שלכם כדאי להזכיר בפנייה." },
-      { title: "טיוטות לפנייה ראשונה", text: "נכתוב הודעות שמחברות בין צורך של החברה לעבודה שכבר עשיתם. תוכלו לערוך ולשלוח אותן בעצמכם." },
-      { title: "הנחיות לקורות החיים וללינקדאין", text: "תקבלו בכתב אילו הישגים להבליט ואיך לתאר אותם. בשעת ההמשך נוכל לעבור על העריכות שלכם או על תגובות ממעסיקים." },
-      { title: "גישה לאפליקציית Seven a Day", text: "שלושה חודשי גישה כלולים. בחרו עד שבע פעולות ממוקדות ביום, תעדו למי פניתם ומה ענו, וקבעו מתי ואיך להמשיך מול כל מעסיק." },
+      { title: "פרופיל מקצועי", text: "ננסח יחד הצגה עצמית קצרה שמחברת בין התפקיד שאת רוצה, הבעיות שאת פותרת והניסיון שמוכיח זאת." },
+      { title: "רשימת מעסיקים אישית", text: "לכל חברה תקבלי הסבר למה היא מתאימה, שם של איש קשר אחד לפחות ומה מהניסיון שלך כדאי להזכיר בפנייה." },
+      { title: "טיוטות לפנייה ראשונה", text: "נכתוב הודעות שמחברות בין צורך של החברה לעבודה שכבר עשית. תוכלי לערוך ולשלוח אותן בעצמך." },
+      { title: "הנחיות לקורות החיים וללינקדאין", text: "תקבלי בכתב אילו הישגים להבליט ואיך לתאר אותם. בשעת ההמשך נוכל לעבור על העריכות שלך או על תגובות ממעסיקים." },
+      { title: "גישה לאפליקציית Seven a Day", text: "שלושה חודשי גישה כלולים. תכנני עד שבע פעולות ממוקדות ביום, תעדי למי פנית ומה ענו, וקבעי מתי ואיך להמשיך מול כל מעסיק." },
     ],
   },
   interview: {
     label: "סימולציית ראיון",
     title: "תשובות ממוקדות יותר לראיון הקרוב",
-    audience: "למי שכבר נמצא בתהליך גיוס ורוצה לחדד תשובות, לגבש גישה למשימת בית או להבין איך להתכונן לשלב הבא.",
+    audience: "אם את כבר בתהליך גיוס ורוצה לחדד תשובות, לגבש גישה למשימת בית או להתכונן לשלב הבא.",
     action: "להזמנה",
     duration: "פגישה אחת, בדרך כלל שעה וחצי",
     items: [
-      { title: "תרגול מותאם לתפקיד", text: "אכין שאלות לשלב המיון שמחכה לכם. תענו בקול ונבדוק יחד מה המראיין לומד מהדוגמאות שלכם." },
-      { title: "הקלטת הראיון", text: "תוכלו להקשיב שוב לתשובה שנתתם ולתרגל אותה לפני הראיון האמיתי." },
+      { title: "תרגול מותאם לתפקיד", text: "אכין שאלות לשלב המיון שמחכה לך. תעני בקול ונבדוק יחד מה אפשר ללמוד מהדוגמאות שלך." },
+      { title: "הקלטת הראיון", text: "תוכלי להקשיב שוב לתשובה שנתת ולתרגל אותה לפני הראיון האמיתי." },
       { title: "משוב אישי בכתב", text: "אסמן אילו תשובות שכנעו, איפה חסר פרט ומה כדאי לתרגל." },
     ],
   },
-  vat: "למחירים המוצגים יתווסף מע״מ של 21% אם הוא חל עליכם.",
+  vat: "למחירים המוצגים יתווסף מע״מ של 21% אם הוא חל עלייך.",
   stageAlt: "אלון גילדוני מרצה מול קהל",
   stageEyebrow: "בערבים כאלה",
-  stageBody: "בהרצאות הפתוחות אני מדבר על שוק העבודה בהולנד. בפגישה אישית אנחנו עובדים על החיפוש שלכם, ובסופה תקבלו גם משהו בכתב.",
+  stageBody: "בהרצאות הפתוחות אני מדבר על שוק העבודה בהולנד. בפגישה אישית אנחנו עובדים על החיפוש שלך, ובסופה תקבלי גם משהו בכתב.",
   promiseEyebrow: "על ההבטחה",
-  promise1: "המחיר מכסה את הפגישות והתוצרים המפורטים בשירות שבחרתם. ההחלטה אם להציע משרה היא של המעסיק.",
-  promise2: "<strong>בקבלה בלבד.</strong> אני עובד עם מספר קטן של אנשים עם ניסיון משמעותי, כדי לתת לכל אחד תשומת לב אמיתית. וזה גם לא מתאים לכולם: אם אתם מחפשים שמישהו “יחבר” אתכם לעבודה, או שמצב הוויזה דחוף ואין זמן לתהליך מסודר, אני אגיד לכם את זה בשיחה.",
+  promise1: "המחיר מכסה את הפגישות והתוצרים המפורטים בשירות שבחרת. ההחלטה אם להציע משרה היא של המעסיק.",
+  promise2: "<strong>בקבלה בלבד.</strong> אני עובד עם מספר קטן של אנשים עם ניסיון משמעותי, כדי לתת לכל אחד תשומת לב אמיתית. אם את מחפשת חיבור ישיר למעסיק או זקוקה למענה בגלל דחיפות של ויזה, נדבר בשיחה על מה שאפשר לעשות במסגרת הליווי.",
   factsEyebrow: "דברים מעשיים",
   facts: [
     "<strong>iDEAL היא דרך התשלום המומלצת.</strong> מהירה, ישירה מחשבון הבנק, ובלי להזין פרטי כרטיס",
     "אפשר גם בכרטיס אשראי, ובשקלים לפי שער ההמרה ביום התשלום",
-    "רוצים לפצל את התשלום? כתבו לי לפני הרכישה.",
-    "התשלום מאובטח דרך Stripe. אין לי גישה לפרטי האמצעי שלכם",
+    "רוצה לפצל את התשלום? כתבי לי לפני הרכישה.",
+    "התשלום מאובטח דרך Stripe. אין לי גישה לפרטי אמצעי התשלום שלך",
   ],
   tHeading: "המלצות מאנשים שליוויתי",
-  tSub: "חלק מהממליצים ביקשו להופיע בראשי תיבות.",
 };
 
 const EN: Copy = {
@@ -157,10 +148,6 @@ const EN: Copy = {
     title: "An initial assessment and a direction for your search",
     audience: "You’re considering a job search in the Netherlands and want a feel for the market. You may have a specific question, a constraint to talk through or a few possible directions to explore.",
     action: "Choose a time and pay",
-    longerSession: {
-      action: "Ask about pricing and availability for 90 minutes",
-      message: "Hi Alon, what is the price for a 90-minute consultation and when are you available?",
-    },
     duration: "One 45-minute consultation",
     items: [
       { title: "Written recommendation", text: "I’ll answer your specific questions and give you an initial assessment of where you stand in the Dutch market. After the call, I’ll send a short recommendation on a direction to explore." },
@@ -211,7 +198,6 @@ const EN: Copy = {
     "Payment is handled securely by Stripe. I never see your payment details",
   ],
   tHeading: "What clients say",
-  tSub: "Some clients asked to be identified by their initials.",
 };
 
 const NL: Copy = {
@@ -239,10 +225,6 @@ const NL: Copy = {
     title: "Een eerste inschatting en richting voor je zoektocht",
     audience: "Je overweegt werk te zoeken in Nederland en wilt een beeld krijgen van de arbeidsmarkt. Misschien heb je een concrete vraag, een beperking waarover je wilt sparren of meerdere richtingen die je wilt verkennen.",
     action: "Kies een tijd en betaal",
-    longerSession: {
-      action: "Vraag via WhatsApp naar de prijs en beschikbaarheid voor 90 minuten",
-      message: "Hoi Alon, wat kost een adviesgesprek van 90 minuten en wanneer heb je tijd?",
-    },
     duration: "Eén adviesgesprek van 45 minuten",
     items: [
       { title: "Schriftelijk advies", text: "Ik beantwoord je concrete vragen en geef een eerste inschatting van je positie op de Nederlandse arbeidsmarkt. Na het gesprek krijg je een kort advies over een richting om te verkennen." },
@@ -293,7 +275,6 @@ const NL: Copy = {
     "De betaling loopt veilig via Stripe. Ik zie je betaalgegevens nooit",
   ],
   tHeading: "Wat cliënten zeggen",
-  tSub: "Sommige cliënten staan op eigen verzoek met hun initialen vermeld.",
 };
 
 const C: Copy = lang === "en" ? EN : lang === "nl" ? NL : HE;
@@ -301,9 +282,9 @@ const sevenADay = {
   he: {
     intro: "הפורטל האישי מרכז את החומרים שנכין בישיבת העבודה. Seven a Day עוזרת להפוך את רשימת חברות היעד לתוכנית עבודה יומית. שלושה חודשי גישה כלולים בישיבת העבודה.",
     items: [
-      ["בוחרים פעולות להיום", "תכננו עד שבע פעולות ממוקדות. למשל, לבדוק מי מוביל צוות שמעניין אתכם, לשלוח פנייה ראשונה או לחזור למי שכבר ענה."],
-      ["שומרים את ההקשר לכל חברה", "תעדו למי פניתם, מה כתבתם ומה ענו, כדי שהפנייה הבאה תמשיך מאותה נקודה."],
-      ["מחליטים מה לעשות בהמשך", "קבעו את הפעולה הבאה מול כל חברה. אפשר להשהות מעסיק לכמה ימים או לשמור ליד עד שיגיע הזמן לבדוק אותו."],
+      ["בחירת פעולות להיום", "תכנני עד שבע פעולות ממוקדות. למשל, לבדוק מי מוביל צוות שמעניין אותך, לשלוח פנייה ראשונה או לחזור למי שכבר ענה."],
+      ["תיעוד הפניות לכל חברה", "תעדי למי פנית, מה כתבת ומה ענו, כדי שהפנייה הבאה תמשיך מאותה נקודה."],
+      ["בחירת הצעד הבא", "קבעי את הפעולה הבאה מול כל חברה. אפשר להשהות מעסיק לכמה ימים או לשמור ליד עד שיגיע הזמן לבדוק אותו."],
     ],
   },
   en: {
@@ -325,22 +306,22 @@ const sevenADay = {
 }[lang];
 
 const services = [
-  { ...C.diagnosis, id: "book-diagnosis", review: byName("Daniel Tabib"), price: coachingPrices.diagnosis, href: localizePath("/book/consultation", lang), featured: false },
-  { ...C.working, review: byName("Liat Mendelson"), price: coachingPrices.working, href: LINKS.payProfile, featured: true },
-  { ...C.interview, id: "mock-interview", review: byName("Yair Sepunaru"), price: coachingPrices.interview, href: LINKS.payInterview, featured: false },
+  { ...C.diagnosis, id: "book-diagnosis", review: byName("Daniel Tabib"), price: coachingPrices.diagnosis, href: localizePath("/book/consultation", lang), color: "consultation" },
+  { ...C.working, review: byName("Liat Mendelson"), price: coachingPrices.working, href: LINKS.payProfile, color: "strategy" },
+  { ...C.interview, id: "mock-interview", review: byName("Yair Sepunaru"), price: coachingPrices.interview, href: LINKS.payInterview, color: "interview" },
 ];
 const price = (amount: number) => formatEuro(amount, lang);
 
 const PRODUCTS = lang !== "he" ? [] : [
   {
     label: "הסדנה המוקלטת",
-    title: "איך מחפשים עבודה בהולנד",
+    title: "איך לחפש עבודה בהולנד",
     price: 60,
     pay: "payWorkshop",
-    duration: "הקלטה של 85 דקות לצפייה בקצב שלכם",
+    duration: "הקלטה של 85 דקות לצפייה בקצב שלך",
     items: [
-      { title: "הקלטה עם שאלות מהקהל", text: "תראו איך למצוא תפקידים וענפים שמתאימים לניסיון שלכם בהולנד, לזהות מי מגייס ולפתוח איתו שיחה." },
-      { title: "חומרים לתרגול", text: "תקבלו את הפרומפטים מהסדנה, תבנית לקורות חיים ורשימת ציידי ראשים." },
+      { title: "הקלטה עם שאלות מהקהל", text: "תראי איך למצוא תפקידים וענפים שמתאימים לניסיון שלך בהולנד, לזהות מי מגייס ולפתוח איתו שיחה." },
+      { title: "חומרים לתרגול", text: "תקבלי את הפרומפטים מהסדנה, תבנית לקורות חיים ורשימת ציידי ראשים." },
     ],
   },
   {
@@ -351,7 +332,7 @@ const PRODUCTS = lang !== "he" ? [] : [
     duration: "גישה למאגר בתשלום חד־פעמי",
     items: [
       { title: "גישה בסיסמה", text: "המאגר מתעדכן וכולל חברות ישראליות עם פעילות בהולנד." },
-      { title: "פרטים לכל חברה", text: "ערים, כתובות, סוגי תפקידים וקישור לעמוד הקריירה. תוכלו לבחור חברה באזור שלכם ולבדוק משרות ישירות אצלה." },
+      { title: "פרטים לכל חברה", text: "ערים, כתובות, סוגי תפקידים וקישור לעמוד הקריירה. תוכלי לבחור חברה באזור שלך ולבדוק משרות ישירות אצלה." },
     ],
   },
   {
@@ -359,10 +340,10 @@ const PRODUCTS = lang !== "he" ? [] : [
     title: "האפליקציה לניהול חיפוש עבודה",
     price: 360,
     pay: "paySevenADay",
-    duration: "שלושה חודשי גישה כלולים במחיר. אחריהם תוכלו לבחור להמשיך ב־29 יורו לחודש ולבטל בכל חודש.",
+    duration: "שלושה חודשי גישה כלולים במחיר. אחריהם תוכלי לבחור להמשיך ב־29 יורו לחודש ולבטל בכל חודש.",
     items: [
-      { title: "יומן חיפוש יומי", text: "תכננו שבע פעולות ביום, סמנו מה ביצעתם ובחרו במה להתחיל מחר." },
-      { title: "מעקב אחר פניות", text: "תעדו למי פניתם, מה ענו ומה הצעד הבא. תוכלו להשהות פנייה או לשמור חברה להמשך." },
+      { title: "יומן חיפוש יומי", text: "תכנני שבע פעולות ביום, סמני מה ביצעת ובחרי במה להתחיל מחר." },
+      { title: "מעקב אחר פניות", text: "תעדי למי פנית, מה ענו ומה הצעד הבא. תוכלי להשהות פנייה או לשמור חברה להמשך." },
       { title: "המאגר והסדנה", text: "המנוי כולל גם את מאגר המעסיקים הישראליים בהולנד ואת הסדנה המוקלטת על חיפוש עבודה." },
     ],
   },
@@ -394,28 +375,24 @@ const PRODUCTS = lang !== "he" ? [] : [
     <p class="col-lead">{C.svcLead}</p>
     <div class="coaching-grid">
       {services.map((service) => (
-        <article id={"id" in service ? service.id : undefined} class:list={["coaching-card", { featured: service.featured }]}>
+        <article id={"id" in service ? service.id : undefined} class:list={["coaching-card", service.color]}>
           <p class="service-outcome" id={service.id === "book-diagnosis" ? "pick" : undefined}>{service.title}</p>
           <h3>{service.label}</h3>
           <div class="service-audience">
             <h4>{C.audienceLabel}</h4>
             <p>{service.audience}</p>
           </div>
-          <p class="price-line"><bdi class="price">{price(service.price)}</bdi> <span class="cur">{C.exclVat}</span></p>
-          <VatTotal lang={lang} net={service.price} />
-          <OfferScope lang={lang} kind="duration" duration={service.duration} items={service.items} />
-          {service.review?.pricingExcerpt && (
-            <figure class="buyer-quote">
-              <blockquote>{service.review.pricingExcerpt[lang]}</blockquote>
-              <figcaption><bdi>{service.review.name}</bdi></figcaption>
-            </figure>
-          )}
-          {"longerSession" in service && service.longerSession && (
-            <p class="longer-session">
-              <a class="buy" href={whatsapp(service.longerSession.message)}>{service.longerSession.action}</a>
-            </p>
-          )}
-          <a class:list={["btn", { "btn-primary": service.featured, "btn-ghost": !service.featured }]} href={service.href} aria-label={service.action + " · " + service.label}>{service.action}</a>
+          <div class="service-price">
+            <p class="price-line"><bdi class="price">{price(service.price)}</bdi> <span class="cur">{C.exclVat}</span></p>
+            <VatTotal lang={lang} net={service.price} />
+          </div>
+          <OfferScope lang={lang} kind="duration" aligned duration={service.duration} items={service.items} />
+          <div class="service-proof">
+            {service.review?.pricingExcerpt && (
+              <blockquote class="buyer-quote">“{service.review.pricingExcerpt[lang]}”</blockquote>
+            )}
+          </div>
+          <a class="btn service-action" href={service.href} aria-label={service.action + " · " + service.label}>{service.action}</a>
         </article>
       ))}
     </div>
@@ -501,11 +478,14 @@ const PRODUCTS = lang !== "he" ? [] : [
 </section>
 
 
-<Testimonials lang={lang} limit={3} source="coaching" excludeNames={["Eva Bishara Khoury", "Reshef Katz", ...services.map((service) => service.review?.name ?? "")]} heading={C.tHeading} sub={C.tSub} />
+<Testimonials lang={lang} limit={3} source="coaching" excludeNames={["Eva Bishara Khoury", "Reshef Katz", ...services.map((service) => service.review?.name ?? "")]} heading={C.tHeading} anonymous />
 
-<ProofWall lang={lang} />
-
-<CTA lang={lang} />
+<CTA
+  lang={lang}
+  eyebrow={lang === "he" ? "שיחת היכרות עם השוק" : undefined}
+  heading={lang === "he" ? "לאן הקריירה שלך הולכת?" : undefined}
+  body={lang === "he" ? "בפגישת אבחון ומפה נסתכל על החיפוש שלך בשוק ההולנדי. אחרי השיחה תקבלי המלצה כתובה על כיוון שכדאי לבדוק וצעד ראשון שתוכלי לעשות בעצמך." : undefined}
+/>
 <Footer lang={lang} />
 
 <style>
@@ -547,40 +527,72 @@ const PRODUCTS = lang !== "he" ? [] : [
   @media (min-width: 820px) {
     .coaching-grid, .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
-  .coaching-card, .product-grid .row { display: flex; flex-direction: column; }
+  .product-grid .row { display: flex; flex-direction: column; }
+  .coaching-card.consultation { --service-color: #087775; --service-dark: #075351; }
+  .coaching-card.strategy { --service-color: #a34a16; --service-dark: #74350f; }
+  .coaching-card.interview { --service-color: #5b5098; --service-dark: #423573; }
   .coaching-card {
-    min-width: 0; padding: clamp(1.25rem, 2.2vw, 2rem);
-    background: var(--paper); border: 1px solid var(--line); border-radius: 0.6rem;
-  }
-  .buyer-quote { margin: 1.25rem 0 0; padding-inline-start: 0.85rem; border-inline-start: 2px solid var(--accent); }
-  .buyer-quote blockquote { margin: 0; font-size: 0.94rem; line-height: 1.55; }
-  .buyer-quote figcaption { margin-block-start: 0.3rem; font-size: 0.85rem; font-weight: 600; color: var(--ink-2); }
-  .coaching-card.featured { border-color: var(--accent); }
-  .coaching-card h3, .row h3 {
-    font-family: var(--display); font-weight: var(--display-weight);
-    font-size: 1.35rem; line-height: 1.2; margin: 0.4rem 0 1rem; color: var(--ink);
-  }
-  .row .label { color: var(--ink-3); }
-  .service-outcome { margin: 0; color: var(--ink-2); font-size: 0.9rem; line-height: 1.45; }
-  .service-audience {
-    margin-block-end: 1rem;
-    padding: 0.9rem 1rem;
+    min-width: 0;
+    display: grid;
+    align-content: start;
+    row-gap: 0.85rem;
+    padding: clamp(1rem, 1.85vw, 1.8rem);
+    background: var(--paper);
     border: 1px solid var(--line);
-    border-radius: 0.35rem;
-    background: var(--paper-2);
+    border-block-start: 5px solid var(--service-color);
+    border-radius: 0.55rem;
+  }
+  @media (min-width: 820px) {
+    .coaching-card { grid-row: span 8; grid-template-rows: subgrid; }
+  }
+  .coaching-card h3, .row h3 {
+    font-family: var(--display);
+    font-weight: var(--display-weight);
+    line-height: 1.12;
     color: var(--ink);
   }
-  .service-audience h4 { margin: 0 0 0.25rem; font-size: 1rem; font-weight: 700; }
+  .coaching-card h3 { font-size: clamp(1.55rem, 2.4vw, 2.2rem); margin: 0; }
+  .row h3 { font-size: 1.35rem; margin: 0.4rem 0 1rem; }
+  .row .label { color: var(--ink-3); }
+  .service-outcome { margin: 0; color: var(--ink-2); font-size: 0.95rem; line-height: 1.45; }
+  .service-audience {
+    padding: 0.85rem 1rem;
+    border-inline-start: 3px solid var(--service-color);
+    background: color-mix(in srgb, var(--paper) 91%, var(--service-color));
+    color: var(--ink);
+  }
+  .service-audience h4 { margin: 0 0 0.28rem; font-size: 1rem; font-weight: 700; }
   .service-audience p { margin: 0; font-size: 0.95rem; line-height: 1.55; }
-  .coaching-card > .btn, .row > .product-action { align-self: flex-start; margin-block-start: auto; white-space: nowrap; }
-  .coaching-card > :has(+ .btn), .row > :has(+ .product-action) { margin-block-end: 1.2rem; }
+  .service-price { padding-block: 0.45rem; }
+  .service-price .price { font-size: clamp(1.6rem, 2.8vw, 2.25rem); }
+  .service-proof:empty { display: none; }
+  .buyer-quote {
+    margin: 0;
+    padding: 0.65rem 1rem;
+    border-inline-start: 2px solid var(--service-color);
+    color: var(--ink-2);
+    font-size: 0.94rem;
+    line-height: 1.55;
+  }
+  .coaching-card .service-action {
+    align-self: end;
+    min-height: 3rem;
+    margin: 0;
+    border-color: var(--service-dark);
+    background: var(--service-dark);
+    color: #fff;
+    white-space: normal;
+    text-align: center;
+  }
+  .coaching-card .service-action:hover { background: var(--service-color); border-color: var(--service-color); color: #fff; }
+  .row > .product-action { align-self: flex-start; margin-block-start: auto; }
+  .row > :has(+ .product-action) { margin-block-end: 1.2rem; }
   .price-line { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.45rem; margin: 0; }
   .price { font-family: var(--mono); font-size: clamp(1.3rem, 2.1vw, 1.8rem); font-weight: 500; line-height: 1; font-variant-numeric: tabular-nums; }
   .cur { font-size: 0.85rem; color: var(--ink-3); }
 
   .price, .cur { white-space: nowrap; }
 
-  .longer-session { margin: 0.2rem 0 0; }
   .buy { display: inline-block; margin-top: 0.9rem; font-size: 0.85rem; font-weight: 600; color: var(--accent-ink); text-decoration: none; border-bottom: 1px solid var(--accent); padding-bottom: 2px; }
   .buy:hover { color: var(--ink); border-color: var(--ink); }
   .row { padding: 1.25rem 0 1rem; border-top: 1px solid var(--line); }

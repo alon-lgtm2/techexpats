@@ -1,13 +1,13 @@
 ---
 import { getT, localizePath, type Lang } from "../i18n";
-interface Props { lang?: Lang; heading?: string; body?: string }
-const { lang = "en", heading, body } = Astro.props;
+interface Props { lang?: Lang; heading?: string; body?: string; eyebrow?: string }
+const { lang = "en", heading, body, eyebrow } = Astro.props;
 const t = getT(lang);
 ---
 
 <section class="cta-band">
   <div class="container">
-    <span class="eyebrow">{t.cta.eyebrow}</span>
+    <span class="eyebrow">{eyebrow ?? t.cta.eyebrow}</span>
     <div class="cta-inner">
       <div>
         <h2 class="display-lg">{heading ?? t.cta.heading}</h2>

@@ -17,7 +17,9 @@ const pricesLabel = {
   en: "Back to services and prices",
   nl: "Terug naar diensten en tarieven",
 }[lang];
-const summary = getT(lang).book.sub;
+const summary = lang === "he"
+  ? "פגישת אבחון של 45 דקות למיקוד חיפוש העבודה שלך בהולנד. אחריה תקבלי המלצה קצרה בכתב עם צעד שתוכלי לעשות בעצמך."
+  : getT(lang).book.sub;
 ---
 
 <Base lang={lang} title={heading + " | TechExpats"} description={summary} noindex>
