@@ -12,14 +12,14 @@ const year = new Date().getFullYear();
       <div class="foot-brand">
         <span class="display-md">TechExpats</span>
         <p>{t.footer.tagline}</p>
-        <a href={localizePath("/book", lang)} class="btn btn-ghost">{t.nav.startSearch} <span class="arrow">&rarr;</span></a>
+        <a href={localizePath("/book#book-diagnosis", lang)} class="btn btn-ghost">{t.nav.startSearch} <span class="arrow">&rarr;</span></a>
       </div>
       <div class="foot-cols">
         <div>
           <span class="label">{t.serve.coEyebrow}</span>
           <a href={localizePath("/how-it-works", lang)}>{t.nav.howItWorks}</a>
           <a href={localizePath("/career-advice", lang)}>{t.nav.careerAdvice}</a>
-          <a href={localizePath("/pricing", lang)}>{t.nav.pricing}</a>
+          <a href={localizePath("/book#coaching", lang)}>{t.nav.pricing}</a>
           <a href={localizePath("/about", lang)}>{t.nav.about}</a>
         </div>
         <div>
@@ -31,7 +31,7 @@ const year = new Date().getFullYear();
         <div>
           <span class="label">{t.footer.contactHeading}</span>
           <a href={localizePath("/contact", lang)}>{t.cta.primary}</a>
-          <a href={localizePath("/book", lang)}>{t.cta.book}</a>
+          <a href={localizePath("/book#book-diagnosis", lang)}>{t.cta.book}</a>
         </div>
       </div>
     </div>

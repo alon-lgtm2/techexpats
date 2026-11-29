@@ -32,6 +32,7 @@ export default defineConfig({
       // Unlisted pages stay out of the index. /designs is the internal
       // four-way theme switcher and /portal-example is a demo.
       filter: (page) =>
+        !/\/pricing\/?$/.test(page) &&
         !page.includes('/designs') &&
         !page.includes('/portal-example') &&
         !page.includes('/summer-plan'),
@@ -58,7 +59,10 @@ export default defineConfig({
     '/he/how-it-works': '/how-it-works',
     '/he/opportunities': '/opportunities',
     '/he/portal-example': '/portal-example',
-    '/he/pricing': '/pricing',
+    '/he/pricing': '/book',
+    '/pricing': '/book',
+    '/en/pricing': '/en/book',
+    '/nl/pricing': '/nl/book',
     '/he/resources': '/resources',
     '/he/summer-plan': '/summer-plan',
     '/he/technology': '/how-it-works',

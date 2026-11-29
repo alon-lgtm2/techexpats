@@ -10,6 +10,19 @@ services:
     name: techexpats
     buildCommand: npm install && npm run build
     staticPublishPath: ./out
+    routes:
+      - type: redirect
+        source: /pricing
+        destination: /book
+      - type: redirect
+        source: /he/pricing
+        destination: /book
+      - type: redirect
+        source: /en/pricing
+        destination: /en/book
+      - type: redirect
+        source: /nl/pricing
+        destination: /nl/book
     envVars:
       - key: NODE_VERSION
         value: "22.12.0"

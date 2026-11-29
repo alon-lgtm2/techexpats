@@ -1,7 +1,9 @@
 ---
 import Base from "../../layouts/Base.astro";
-import Book from "../../components/pages/Book.astro";
+import Pricing from "../../components/pages/Pricing.astro";
+import { business, pricing } from "../../data/schema";
+const jsonld = [business("en"), pricing("en")];
 ---
-<Base lang="en" title="Book a Career Consultation in the Netherlands | TechExpats" description="A 45-minute job search consultation with a written summary and a clear next step. €190 before VAT, online or in Amsterdam, in English, Hebrew or Dutch.">
-  <Book lang="en" />
+<Base lang="en" title="Career Coaching Prices in the Netherlands | TechExpats" description="Career coaching prices at TechExpats. Choose a 45-minute consultation, a job search working session with a follow-up hour, or a mock interview. Online or in Amsterdam." jsonld={jsonld}>
+  <Pricing lang="en" />
 </Base>

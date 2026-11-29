@@ -93,7 +93,7 @@ export function pricing(lang: Lang) {
     serviceType: "Career coaching",
     provider: { "@id": ORG_ID },
     areaServed: { "@type": "Country", name: "Netherlands" },
-    url: url("/pricing", lang),
+    url: url("/book", lang),
     offers: (Object.keys(coachingPrices) as (keyof typeof coachingPrices)[]).map((key) => {
       const price = withDutchVat(coachingPrices[key]).toFixed(2);
       return {
@@ -102,7 +102,7 @@ export function pricing(lang: Lang) {
         price,
         priceCurrency: "EUR",
         priceSpecification: { "@type": "PriceSpecification", price, priceCurrency: "EUR", valueAddedTaxIncluded: true },
-        url: url("/pricing", lang),
+        url: url("/book", lang),
       };
     }),
   };

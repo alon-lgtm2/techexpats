@@ -1,57 +1,22 @@
 ---
 import VatTotal from "../VatTotal.astro";
-import ConsultationPayment from "../ConsultationPayment.astro";
-import Nav from "../Nav.astro";
-import Footer from "../Footer.astro";
 import PullQuote from "../PullQuote.astro";
-import Testimonials from "../Testimonials.astro";
-import ProofWall from "../ProofWall.astro";
-import ArticleQuote from "../ArticleQuote.astro";
-import { getT, localizePath, type Lang, BOOKING_URL } from "../../i18n";
+import { getT, type Lang } from "../../i18n";
 import { coachingPrices, formatEuro } from "../../data/pricing";
-
-interface Props { lang?: Lang }
-const { lang = "en" } = Astro.props;
-const t = getT(lang);
-const b = t.book;
-// Calendly manages the paid consultation event.
-const calendly = BOOKING_URL;
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const b = getT(lang).book;
 const netPrice = formatEuro(coachingPrices.diagnosis, lang);
 ---
-
-<Nav lang={lang} />
-
-<section class="hero section">
-  <div class="container">
-    <span class="eyebrow">{b.eyebrow}</span>
-    <h1 class="display-xl head">{b.heading}</h1>
-    <p class="lead">{b.sub}</p>
-    <!-- The price used to live in a small box in the second column of the next
-         section, below the fold, which meant the page explained the meeting at
-         length and never said what it cost until you went looking (Alon,
-         2026-09-05: "add the price so it's very clear what you get"). -->
-    <dl class="facts">
-      <div><dt>{b.priceLabel}</dt><dd><bdi><b>{netPrice}</b></bdi> <span>{b.vatPriceLabel}</span></dd><dd><VatTotal lang={lang} net={coachingPrices.diagnosis} /></dd></div>
-      <div><dt>{b.durationLabel}</dt><dd><b>{b.durationValue}</b> <span>{b.durationUnit}</span></dd></div>
-      <div><dt>{b.langsLabel}</dt><dd><span class="langs">{b.langsValue}</span></dd></div>
-    </dl>
-    <a class="btn btn-primary jump" href="#pick">{b.pick} <span class="arrow">&darr;</span></a>
-  </div>
-</section>
 
 <section class="section alt">
   <div class="container">
     <div class="split">
       <div class="col">
-        <span class="label">{b.whatLabel}</span>
+        <h2 class="display-md">{b.heading}</h2>
+        <p class="body">{b.langsLabel} · {b.langsValue}</p>
         <p class="body">{b.what}</p>
 
-        <span class="label spaced">{b.getLabel}</span>
-        <ul class="items">
-          <li>{b.get1}</li>
-          <li>{b.get2}</li>
-          <li>{b.get3}</li>
-        </ul>
       </div>
 
       <div class="col">
@@ -65,8 +30,6 @@ const netPrice = formatEuro(coachingPrices.diagnosis, lang);
       </div>
     </div>
 
-    <!-- WHAT THE CONSULTATION INCLUDES. The three get1/get2/get3 lines were real but
-         they sat under a small label in one column and read as a footnote. -->
     <div class="incl">
       <div class="incl-head">
         <span class="label">{b.panelLabel}</span>
@@ -81,68 +44,18 @@ const netPrice = formatEuro(coachingPrices.diagnosis, lang);
       </ol>
       <div class="incl-foot">
         <span>{b.vat}</span>
-        <a class="more" href={localizePath("/pricing", lang)}>{t.cta.prices} <span class="arrow">&rarr;</span></a>
+        <a class="more" href="#book-diagnosis">{b.pick} <span class="arrow">&darr;</span></a>
       </div>
     </div>
   </div>
 </section>
 
-<Testimonials lang={lang} limit={6} source="coaching" heading={b.proofHeading} sub={b.proofSub} />
-
-<ProofWall lang={lang} limit={6} />
-
-<section class="section alt">
-  <div class="container"><ArticleQuote id="attention" lang={lang} bare /></div>
-</section>
-
-<section class="section" id="pick">
-  <div class="container">
-    <h2 class="display-md">{b.pick}</h2>
-    <ConsultationPayment lang={lang} />
-    <div
-      class="calendly-inline-widget"
-      data-url={`${calendly}?hide_gdpr_banner=1&background_color=ffffff&text_color=0a0a0a&primary_color=f25c2a`}
-      style="min-width:320px;height:680px;margin-top:2rem;"
-    ></div>
-    <noscript>
-      <a class="btn btn-primary" href={calendly} style="margin-top:2rem;">{b.pick} <span class="arrow">&rarr;</span></a>
-    </noscript>
-  </div>
-</section>
-
-<Footer lang={lang} />
-
-<script is:inline src="https://assets.calendly.com/assets/external/widget.js" async></script>
-
 <style>
   .alt { background: var(--paper-2); }
-  .hero { padding-block: calc(var(--section) * 0.7) calc(var(--section) * 0.45); }
-  .head { margin: 1.1rem 0 1rem; }
-  .lead { max-width: 58ch; }
-  .jump { margin-top: 2rem; }
-  .jump .arrow { display: inline-block; margin-inline-start: 0.35rem; }
-
   .split { display: grid; grid-template-columns: 1fr; gap: 3rem; }
   @media (min-width: 900px) { .split { grid-template-columns: 1fr 1fr; gap: 4rem; } }
   .label.spaced { display: block; margin-top: 2.2rem; }
   .body { color: var(--ink-2); margin: 0.8rem 0 0; max-width: 54ch; }
-
-  .items { list-style: none; display: grid; gap: 0.55rem; margin: 0.9rem 0 0; padding: 0; }
-  .items li { position: relative; padding-inline-start: 1.1rem; color: var(--ink-2); }
-  .items li::before { content: ""; position: absolute; inset-inline-start: 0; top: 0.78em; width: 8px; height: 1px; background: var(--ink-3); }
-
-  /* hero facts: price, duration, languages, above the fold */
-  .facts { display: flex; flex-wrap: wrap; gap: 2.4rem; margin: 2rem 0 0; padding-top: 1.4rem; border-top: 2px solid var(--ink); }
-  .facts > div { display: flex; flex-direction: column; gap: 0.3rem; }
-  .facts dt { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); }
-  .facts dd { margin: 0; display: flex; align-items: baseline; gap: 0.4rem; }
-  .facts dd b { font-family: var(--mono); font-size: 2rem; font-weight: 500; line-height: 1; color: var(--accent); font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
-  .facts dd span { font-size: 0.9rem; color: var(--ink-2); }
-  .facts .langs { font-family: var(--mono); font-size: 1.05rem; color: var(--ink); direction: ltr; unicode-bidi: isolate; }
-  /* Hebrew has no upper case and the mono face has no real Hebrew design. */
-  :global([dir="rtl"]) .facts dt { font-family: var(--body); font-size: 0.84rem; letter-spacing: 0; text-transform: none; }
-  :global([dir="rtl"]) .facts .langs { font-family: var(--body); font-weight: 600; font-size: 1rem; }
-  .vat { margin: 0.9rem 0 0; font-size: 0.86rem; color: var(--ink-3); }
 
   /* what the consultation includes */
   .incl { margin-top: 3rem; border: 1px solid var(--line); background: var(--paper); }

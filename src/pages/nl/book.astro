@@ -1,7 +1,9 @@
 ---
 import Base from "../../layouts/Base.astro";
-import Book from "../../components/pages/Book.astro";
+import Pricing from "../../components/pages/Pricing.astro";
+import { business, pricing } from "../../data/schema";
+const jsonld = [business("nl"), pricing("nl")];
 ---
-<Base lang="nl" title="Plan een loopbaanadviesgesprek | TechExpats Amsterdam" description="Een adviesgesprek van 45 minuten met een schriftelijke samenvatting en een concrete vervolgstap. €190 excl. btw, online of in Amsterdam.">
-  <Book lang="nl" />
+<Base lang="nl" title="Tarieven loopbaancoaching | TechExpats Amsterdam" description="Tarieven voor loopbaancoaching bij TechExpats. Kies een adviesgesprek van 45 minuten, een werksessie met een uur vervolgadvies of een proefsollicitatie. Online of in Amsterdam." jsonld={jsonld}>
+  <Pricing lang="nl" />
 </Base>

@@ -1,4 +1,6 @@
 ---
+import Book from "./Book.astro";
+import { getT } from "../../i18n";
 import ConsultationPayment from "../ConsultationPayment.astro";
 import Nav from "../Nav.astro";
 import Footer from "../Footer.astro";
@@ -306,7 +308,7 @@ const C: Copy = lang === "en" ? EN : lang === "nl" ? NL : HE;
 const services = [
   { ...C.diagnosis, review: byName("Daniel Tabib"), price: coachingPrices.diagnosis, href: "#book-diagnosis", featured: false },
   { ...C.working, review: byName("Liat Mendelson"), price: coachingPrices.working, href: LINKS.payProfile, featured: true },
-  { ...C.interview, review: byName("Yair Sepunaru"), price: coachingPrices.interview, href: LINKS.payInterview, featured: false },
+  { ...C.interview, id: "mock-interview", review: byName("Yair Sepunaru"), price: coachingPrices.interview, href: LINKS.payInterview, featured: false },
 ];
 const price = (amount: number) => formatEuro(amount, lang);
 const who = (n: string) => C.names[n] ?? n;
@@ -359,6 +361,7 @@ const PRODUCTS = lang !== "he" ? [] : [
       <p class="lead">{C.lead}</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="#coaching">{C.heroCta}</a>
+        <a class="btn btn-ghost" href="#book-diagnosis">{getT(lang).book.pick}</a>
       </div>
     </div>
     <figure class="hero-portrait">
@@ -374,7 +377,7 @@ const PRODUCTS = lang !== "he" ? [] : [
     <p class="col-lead">{C.svcLead}</p>
     <div class="coaching-grid">
       {services.map((service) => (
-        <article class:list={["coaching-card", { featured: service.featured }]}>
+        <article id={"id" in service ? service.id : undefined} class:list={["coaching-card", { featured: service.featured }]}>
           <span class="label">{service.label}</span>
           <h3>{service.title}</h3>
           <p class="price-line"><bdi class="price">{price(service.price)}</bdi> <span class="cur">{C.exclVat}</span></p>
@@ -446,9 +449,11 @@ const PRODUCTS = lang !== "he" ? [] : [
   </figcaption>
 </figure>
 
+<Book lang={lang} />
+
 <!-- SCHEDULER -->
 <section class="section alt" id="book-diagnosis">
-  <div class="container">
+  <div class="container" id="pick">
     <div class="split">
       <div class="col">
         <span class="eyebrow">{C.schedEyebrow}</span>
