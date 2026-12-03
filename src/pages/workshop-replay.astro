@@ -1,0 +1,77 @@
+---
+import Base from "../layouts/Base.astro";
+import { WHATSAPP_NUMBER } from "../i18n";
+
+const videoId = "RREfHjXuwEM";
+const supportMessage = encodeURIComponent("היי אלון, יש לי שאלה על הגישה להקלטה של מוצאים עבודה בהולנד.");
+---
+
+<Base
+  lang="he"
+  title="מוצאים עבודה בהולנד | TechExpats"
+  description="הקלטת הסדנה של אלון גילדוני על חיפוש עבודה בהולנד."
+  noindex
+>
+  <main class="replay">
+    <header>
+      <a class="wordmark" href="/" dir="ltr">TechExpats<span>.</span></a>
+      <h1>מוצאים עבודה בהולנד</h1>
+      <p class="details">הסדנה המוקלטת של אלון גילדוני · 85 דקות · בעברית</p>
+    </header>
+
+    <iframe
+      class="player"
+      src={`https://www.youtube-nocookie.com/embed/${videoId}?playsinline=1`}
+      title="מוצאים עבודה בהולנד, הקלטת הסדנה"
+      allow="encrypted-media; picture-in-picture; fullscreen"
+      allowfullscreen
+      referrerpolicy="strict-origin-when-cross-origin"
+    ></iframe>
+
+    <div class="links">
+      <a href={`https://www.youtube.com/watch?v=${videoId}`}>פתיחה ב־YouTube</a>
+      <a href={`https://wa.me/${WHATSAPP_NUMBER}?text=${supportMessage}`}>עזרה בגישה להקלטה</a>
+    </div>
+    <p class="note">נתוני השכר וכללי המס משקפים את מועד ההקלטה, 7 באפריל 2025.</p>
+  </main>
+</Base>
+
+<style>
+  .replay {
+    width: min(100% - 2rem, 56rem);
+    margin-inline: auto;
+    padding-block: clamp(2rem, 7vw, 5rem);
+  }
+  .wordmark {
+    display: inline-block;
+    font-weight: 700;
+  }
+  .wordmark span { color: var(--accent-ink); }
+  h1 {
+    margin-block: 1.5rem 0.4rem;
+    font-size: clamp(2rem, 5vw, 3.75rem);
+    line-height: 1.1;
+  }
+  .details, .note { color: var(--ink-2); }
+  .player {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin-block: 1.5rem 1rem;
+    border: 0;
+    border-radius: 0.75rem;
+    background: #151515;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+  }
+  .links a {
+    color: var(--accent-ink);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .note { margin-block-start: 1.25rem; }
+</style>

@@ -36,7 +36,8 @@ export default defineConfig({
         !page.includes('/book/consultation') &&
         !page.includes('/designs') &&
         !page.includes('/portal-example') &&
-        !page.includes('/summer-plan'),
+        !page.includes('/summer-plan') &&
+        new URL(page).pathname.replace(/\/$/, '') !== '/workshop-replay',
     }),
   ],
   // Hebrew moved from /he/* to the root on 2026-09-05, so every old Hebrew URL
